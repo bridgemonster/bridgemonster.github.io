@@ -47,6 +47,13 @@ class Captions(unittest.TestCase):
         self.check("A lovely walk.\n📍 Tower Bridge, London, UK", name="Tower Bridge", place="London, UK")
         self.check("Tower Bridge at night\n📍 London, UK", name="Tower Bridge", place="London, UK")
 
+    def test_credit_line_with_coordinates(self):
+        self.check("Temburong Bridge, the longest in Southeast Asia.\n📷 Ida Phang (@ida) | 📅 Feb 2025 | 📍 4.8862, 115.08350",
+                   credit="Ida Phang", point=(4.8862, 115.0835))
+        self.check("WGS 84 coordinates: 4.34074, 113.99257\n📸 📅 Photo credit: Minsar Sdn. Bhd.", point=(4.34074, 113.99257),
+                   credit="Minsar Sdn. Bhd")
+        self.check("Tower Bridge opens! 📸\n📸 Tagging: @someone", credit=None, point=None)
+
     def test_month_is_not_a_place(self):
         self.check("Tower Bridge seen in October 2026 in London", place="London")
 
@@ -96,9 +103,27 @@ class Importing(unittest.TestCase):
         self.assertIn('"platform": "facebook"', text)
         self.assertIn('"platform": "instagram"', text)
 
+    def test_cross_post_is_found_after_a_new_title(self):
+        ib.run([post(TINGHAI, "facebook", "xyz")], self.root, 10)
+        old = ib.post_files(self.root)[0]
+        old.rename(old.with_name("2026-10-14-a-better-title.md"))
+        ib.run([post(TINGHAI)], self.root, 10)
+        self.assertEqual(self.files(), ["2026-10-14-a-better-title.md"])
+
+    def test_caption_coordinates_win(self):
+        with mock.patch.object(ib, "fetch", return_value={"lat": "1.5", "lon": "110.3", "address": {"city": "Kuching", "country": "Malaysia", "country_code": "my"}}):
+            ib.run([post(TINGHAI + "\n📍 1.5543, 110.3247")], self.root, 10)
+        text = ib.post_files(self.root)[0].read_text()
+        for line in ('place: "Kuching, Malaysia"', "lat: 1.5543", "approximate: false"):
+            self.assertIn(line, text)
+
     def test_second_post_of_a_bridge_is_its_own_entry(self):
         ib.run([post(TINGHAI, key="one"), post(TINGHAI, key="two")], self.root, 10)
         self.assertEqual(len(self.files()), 2)
+
+    def test_same_bridge_on_another_day_gets_its_own_address(self):
+        ib.run([post(TINGHAI, key="one"), post(TINGHAI, key="two", day="2026-12-01")], self.root, 10)
+        self.assertEqual(self.files(), ["2026-10-14-tinghai-guiwanhe-bridge.md", "2026-12-01-tinghai-guiwanhe-bridge-2.md"])
 
     def test_backlog_is_limited_oldest_first(self):
         ib.run([post(LINHAI, key="new", day="2026-10-15"), post(TINGHAI, key="old")], self.root, 1)

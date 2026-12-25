@@ -8,23 +8,34 @@
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
 
+  // Posts about the same place share one pin, which lists them all.
+  var places = {};
   pins.forEach(function (pin) {
+    var key = pin.lat + "," + pin.lng;
+    (places[key] = places[key] || []).push(pin);
+  });
+
+  Object.keys(places).forEach(function (key) {
+    var posts = places[key];
     var popup = document.createElement("div");
-    var link = document.createElement("a");
-    link.href = pin.url;
-    if (pin.photo) {
-      var photo = document.createElement("img");
-      photo.src = pin.photo;
-      photo.alt = "";
-      link.appendChild(photo);
-    }
-    link.appendChild(document.createTextNode(pin.name));
     popup.className = "bridge-popup";
-    popup.appendChild(link);
+    posts.forEach(function (pin, index) {
+      var link = document.createElement("a");
+      link.href = pin.url;
+      if (pin.photo && index === 0) {
+        var photo = document.createElement("img");
+        photo.src = pin.photo;
+        photo.alt = "";
+        link.appendChild(photo);
+      }
+      link.appendChild(document.createTextNode(pin.name));
+      popup.appendChild(link);
+    });
     var place = document.createElement("span");
-    place.textContent = (pin.place || "") + (pin.approximate ? " (approximate location)" : "");
+    place.textContent = (posts[0].place || "") + (posts[0].approximate ? " (approximate location)" : "");
     popup.appendChild(place);
-    L.marker([pin.lat, pin.lng], { title: pin.name, alt: pin.name }).addTo(map).bindPopup(popup);
+    var title = posts.map(function (pin) { return pin.name; }).join(", ");
+    L.marker([posts[0].lat, posts[0].lng], { title: title, alt: title }).addTo(map).bindPopup(popup, { maxHeight: 320 });
   });
 
   if (pins.length) {
