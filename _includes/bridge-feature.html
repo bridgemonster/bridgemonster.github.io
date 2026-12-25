@@ -1,0 +1,9 @@
+{% comment %} One bridge shown large. Parameters: post. {% endcomment %}
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/bridges.css">
+{% assign feature = include.post %}
+<div class="bridge-feature">
+{% if feature.photos.size > 0 %}<a href="{{ site.baseurl }}{{ feature.url }}"><img src="{{ site.baseurl }}{{ feature.photos[0] }}" alt="{{ feature.title | escape }}"></a>{% endif %}
+<h3><a href="{{ site.baseurl }}{{ feature.url }}">{{ feature.title | escape }}</a></h3>
+<p class="bridge-credit">{{ feature.bridge.place | escape }}</p>
+<p>{{ feature.excerpt | strip_html | normalize_whitespace | truncatewords: 45 }}</p>
+</div>

@@ -3,7 +3,7 @@
 {% assign card_limit = include.limit | default: 1000 %}
 <div class="bridge-cards">
 {% for post in include.bridges limit: card_limit %}
-<a class="bridge-card" href="{{ site.baseurl }}{{ post.url }}">
+<a class="bridge-card" href="{{ site.baseurl }}{{ post.url }}" data-type="{{ post.bridge.type | escape }}" data-country="{{ post.bridge.country | escape }}" data-search="{{ post.bridge.type | escape }} {{ post.bridge.country | escape }} {{ post.bridge.name | escape }} {{ post.bridge.native_name | escape }} {{ post.photo_credit | default: site.photo_credit | escape }} {{ post.tags | join: " " | escape }}">
 {% if post.photos.size > 0 %}<img src="{{ site.baseurl }}{{ post.photos[0] }}" alt="" loading="lazy">{% endif %}
 <strong>{{ post.title | escape }}</strong>
 <span>{{ post.bridge.place | escape }}</span>

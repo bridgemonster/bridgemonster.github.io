@@ -6,4 +6,7 @@ author_profile: true
 ---
 
 {% assign bridges = site.posts | where_exp: "post", "post.bridge" %}
+{% include bridge-search.html %}
+<p id="bridge-count" role="status">{{ bridges.size }} bridge posts</p>
 {% include bridge-cards.html bridges=bridges %}
+<script src="{{ site.baseurl }}/assets/js/bridge-search.js"></script>

@@ -13,3 +13,6 @@ main:
 
   - title: "Map"
     url: /map/
+
+  - title: "Random"
+    url: /random/

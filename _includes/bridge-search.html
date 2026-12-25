@@ -1,0 +1,15 @@
+{% comment %} Search box with type and country tags. Filters the cards on /bridges/, and leads there from other pages. Parameters: folded (hides the tags behind a click). {% endcomment %}
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/bridges.css">
+{% assign searchable = site.posts | where_exp: "post", "post.bridge" %}
+{% assign types = searchable | where_exp: "post", "post.bridge.type" | group_by_exp: "post", "post.bridge.type" | sort: "size" | reverse %}
+{% assign countries = searchable | where_exp: "post", "post.bridge.country" | group_by_exp: "post", "post.bridge.country" | sort: "size" | reverse %}
+<form class="bridge-search" id="bridge-search" action="{{ site.baseurl }}/bridges/" method="get" role="search">
+<div class="bridge-search__box">
+<input type="search" name="q" placeholder="Search bridges, places, tags or photographers" aria-label="Search bridges">
+<button type="submit" class="btn">Search</button>
+</div>
+{% if include.folded %}<details><summary>Browse by type or country</summary>{% endif %}
+<p class="bridge-tags"><strong>Type</strong> {% for group in types %}<a href="{{ site.baseurl }}/bridges/?type={{ group.name | url_encode }}" data-filter="type" data-value="{{ group.name | escape }}">{{ group.name | escape }} <small>{{ group.size }}</small></a> {% endfor %}</p>
+<p class="bridge-tags"><strong>Country</strong> {% for group in countries %}<a href="{{ site.baseurl }}/bridges/?country={{ group.name | url_encode }}" data-filter="country" data-value="{{ group.name | escape }}">{{ group.name | escape }} <small>{{ group.size }}</small></a> {% endfor %}</p>
+{% if include.folded %}</details>{% endif %}
+</form>
