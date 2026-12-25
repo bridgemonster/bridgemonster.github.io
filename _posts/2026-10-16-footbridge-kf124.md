@@ -22,8 +22,15 @@ bridge:
   lng: 114.173603
   approximate: true
 photo_credit: "Dr Matthew Chuo; Oct 2026"
-photos: []
+photos:
+  - "/images/bridges/2026-10-16-footbridge-kf124-1.jpg"
+  - "/images/bridges/2026-10-16-footbridge-kf124-2.jpg"
+  - "/images/bridges/2026-10-16-footbridge-kf124-3.jpg"
+  - "/images/bridges/2026-10-16-footbridge-kf124-4.jpg"
+  - "/images/bridges/2026-10-16-footbridge-kf124-5.jpg"
+  - "/images/bridges/2026-10-16-footbridge-kf124-6.jpg"
 sources:
+  - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122214632198762503"}
   - {"platform": "instagram", "url": "https://www.instagram.com/p/DejS_ukknx7/"}
 similar:
   - {"name": "Lek Yuen Bridge", "wikidata": "Q6520551", "url": "https://en.wikipedia.org/wiki/Lek_Yuen_Bridge", "why": "9 km away"}

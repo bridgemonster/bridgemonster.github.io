@@ -23,8 +23,11 @@ bridge:
   lng: 113.892525
   approximate: false
 photo_credit: "Dr Matthew Chuo; Oct 2026"
-photos: []
+photos:
+  - "/images/bridges/2026-10-14-tinghai-guiwanhe-bridge-1.jpg"
+  - "/images/bridges/2026-10-14-tinghai-guiwanhe-bridge-2.jpg"
 sources:
+  - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122214465362762503"}
   - {"platform": "instagram", "url": "https://www.instagram.com/p/DegJk1JElox/"}
 similar:
   - {"name": "Stonecutters Bridge", "wikidata": "Q1587288", "url": "https://en.wikipedia.org/wiki/Stonecutters_Bridge", "why": "32 km away"}

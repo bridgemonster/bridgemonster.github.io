@@ -22,8 +22,15 @@ bridge:
   lng: 113.889683
   approximate: false
 photo_credit: "Dr Matthew Chuo; Oct 2026"
-photos: []
+photos:
+  - "/images/bridges/2026-10-15-qianhai-linhai-guiwan-river-bridge-1.jpg"
+  - "/images/bridges/2026-10-15-qianhai-linhai-guiwan-river-bridge-2.jpg"
+  - "/images/bridges/2026-10-15-qianhai-linhai-guiwan-river-bridge-3.jpg"
+  - "/images/bridges/2026-10-15-qianhai-linhai-guiwan-river-bridge-4.jpg"
+  - "/images/bridges/2026-10-15-qianhai-linhai-guiwan-river-bridge-5.jpg"
+  - "/images/bridges/2026-10-15-qianhai-linhai-guiwan-river-bridge-6.jpg"
 sources:
+  - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122214321692762503"}
   - {"platform": "instagram", "url": "https://www.instagram.com/p/DeisY_xElIQ/"}
 similar:
   - {"name": "Hong Kong–Zhuhai–Macau Bridge", "wikidata": "Q1191515", "url": "https://en.wikipedia.org/wiki/Hong_Kong%E2%80%93Zhuhai%E2%80%93Macau_Bridge", "why": "30 km away"}
