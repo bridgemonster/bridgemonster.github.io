@@ -1,5 +1,6 @@
 """Offline tests. Run: python3 -m unittest discover _importer"""
 
+import io
 import json
 import tempfile
 import unittest
@@ -117,8 +118,27 @@ class Importing(unittest.TestCase):
         self.assertIn("lookup failed", report[0])
         self.assertEqual(len(self.files()), 1)
 
+    def test_one_bad_post_does_not_lose_the_rest(self):
+        good, bad = post(TINGHAI), post(LINHAI, key="bad", day="2026-10-13")
+        real = ib.import_post
+        with mock.patch.object(ib, "import_post", side_effect=lambda p, r: 1 / 0 if p is bad else real(p, r)):
+            report = ib.run([good, bad], self.root, 10)
+        self.assertIn("Skipped", report[0])
+        self.assertEqual(self.files(), ["2026-10-14-tinghai-guiwanhe-bridge.md"])
+        self.assertEqual(json.loads((self.root / ib.SEEN_FILE).read_text()), [good["key"]])
+
 
 class Api(unittest.TestCase):
+    def test_error_inside_a_normal_reply_is_retried(self):
+        def replies(*bodies):
+            return mock.patch.object(ib.urllib.request, "urlopen", side_effect=[io.BytesIO(b) for b in bodies])
+        busy = b'{"error": {"code": "busy"}}'
+        with mock.patch.object(ib.time, "sleep"):
+            with replies(busy, b'{"search": []}'):
+                self.assertEqual(ib.fetch("https://example.org/"), {"search": []})
+            with replies(busy, busy, busy, busy), self.assertRaisesRegex(RuntimeError, "busy"):
+                ib.fetch("https://example.org/")
+
     def test_instagram_album_video_and_paging(self):
         pages = [
             {"instagram_business_account": {"id": "9"}},

@@ -28,6 +28,7 @@ SEEN_FILE = Path("_importer/seen.json")
 GRAPH = "https://graph.facebook.com/v27.0"
 USER_AGENT = "bridge-post-importer/1.0"
 MAX_PHOTOS = 6
+MAX_SUMMARY = 60000  # GitHub allows 65536 characters in a pull request description
 SIMILAR_COUNT = 5
 
 # Bridge types: label, Wikidata id. The first one named in a caption wins, so
@@ -88,7 +89,14 @@ def fetch(url, params=None, token=None, raw=False):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as response:
                 body = response.read()
-            return body if raw else json.loads(body)
+            if raw:
+                return body
+            data = json.loads(body)
+            if not (isinstance(data, dict) and "error" in data):
+                return data
+            if attempt == 3:  # Wikidata reports being busy as a normal reply with an error in it
+                raise RuntimeError(f"{host} answered with an error: {str(data['error'])[:300]}")
+            time.sleep(5 * (attempt + 1))
         except urllib.error.HTTPError as error:
             if error.code not in (429, 502, 503, 504) or attempt == 3:
                 detail = error.read().decode("utf-8", "replace")[:300]
@@ -426,8 +434,9 @@ def import_post(post, root):
             kinds = claim_values(entity, "P31")
             info["type"] = next((t for t, qid in TYPES.items() if qid in kinds), None)
         similar = similar_bridges(info["type"], location, entity, slug)
-    except (RuntimeError, OSError, ValueError) as error:  # a lookup service is down: keep the post, flag it
-        notes.append(f"a lookup failed ({error})")
+    except (RuntimeError, OSError, ValueError, LookupError, TypeError) as error:
+        # A lookup service is down or sent something unexpected: keep the post, flag it.
+        notes.append(f"a lookup failed ({error!r:.200})")
 
     base, number = f"{post['time'][:10]}-{slug}", 2
     stem = base
@@ -487,7 +496,12 @@ def run(posts, root, limit):
                 if fill_photos(by_hand, post, root):
                     report.append(f"- `{by_hand.name}`: added photos")
             else:
-                report.append(import_post(post, root))
+                try:
+                    report.append(import_post(post, root))
+                except Exception as error:  # one bad post must not lose the others; it is tried again next time
+                    print(f"::warning::Skipped {post['url']}: {error!r}")
+                    report.append(f"- **Skipped** {post['url']}: {error!r:.200}")
+                    continue
             seen.append(post["key"])
     finally:
         seen_path.parent.mkdir(exist_ok=True)
@@ -515,6 +529,8 @@ def main():
     summary = "\n".join(report) or "No new posts."
     print(summary)
     if args.summary:
+        if len(summary) > MAX_SUMMARY:
+            summary = summary[:MAX_SUMMARY].rsplit("\n", 1)[0] + "\n\nThe rest of the list is in the workflow log."
         args.summary.write_text(summary + "\n", encoding="utf-8")
 
 
