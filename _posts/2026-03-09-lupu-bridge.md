@@ -20,8 +20,8 @@ bridge:
   place: "Shanghai, China"
   country: "China"
   country_code: "cn"
-  lat: 31.190693
-  lng: 121.476597
+  lat: 31.1911
+  lng: 121.4764
   approximate: false
   wikidata: "Q1194232"
 photos:
@@ -37,7 +37,7 @@ similar:
   - {"name": "Fangsheng Bridge", "wikidata": "Q11078914", "url": "https://en.wikipedia.org/wiki/Fangsheng_Bridge", "why": "41 km away"}
   - {"name": "Yangpu Bridge", "wikidata": "Q1365598", "url": "https://en.wikipedia.org/wiki/Yangpu_Bridge", "why": "10 km away"}
   - {"name": "Waibaidu Bridge", "wikidata": "Q2121198", "url": "https://en.wikipedia.org/wiki/Waibaidu_Bridge", "why": "6 km away"}
-  - {"name": "Pont de la Concorde", "wikidata": "Q644398", "url": "https://en.wikipedia.org/wiki/Pont_de_la_Concorde_(Paris)", "why": "well-known arch bridge"}
+  - {"name": "Dragon Bridge", "wikidata": "Q660029", "url": "https://en.wikipedia.org/wiki/Dragon_Bridge_(Ljubljana)", "why": "well-known arch bridge"}
   - {"name": "London Bridge", "wikidata": "Q130206", "url": "https://en.wikipedia.org/wiki/London_Bridge", "why": "well-known arch bridge"}
 references:
   - {"title": "Lupu Bridge (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lupu_Bridge"}

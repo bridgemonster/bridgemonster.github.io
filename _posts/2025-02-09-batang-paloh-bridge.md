@@ -37,12 +37,14 @@ header:
   teaser: "bridges/2025-02-09-batang-paloh-bridge-1.jpg"
 bridge:
   name: "Batang Paloh Bridge"
-  place: "Malay, France"
-  country: "France"
-  country_code: "fr"
-  lat: 46.566512
-  lng: 4.681334
-  approximate: true
+  type: "box girder bridge"
+  place: "Daro, Sarawak, Malaysia"
+  country: "Malaysia"
+  country_code: "my"
+  lat: 2.37461
+  lng: 111.42643
+  approximate: false
+photo_credit: "Raduan bin Serap"
 photos:
   - "/images/bridges/2025-02-09-batang-paloh-bridge-1.jpg"
   - "/images/bridges/2025-02-09-batang-paloh-bridge-2.jpg"
@@ -50,7 +52,12 @@ photos:
   - "/images/bridges/2025-02-09-batang-paloh-bridge-4.jpg"
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122101346444762503"}
-similar: []
+similar:
+  - {"name": "Lanang Bridge", "wikidata": "Q14629145", "url": "https://en.wikipedia.org/wiki/Lanang_Bridge", "why": "47 km away"}
+  - {"name": "Urmia Lake Bridge", "wikidata": "Q7900738", "url": "https://en.wikipedia.org/wiki/Urmia_Lake_Bridge", "why": "well-known box girder bridge"}
+  - {"name": "Mjøsa Bridge", "wikidata": "Q3321650", "url": "https://en.wikipedia.org/wiki/Mj%C3%B8sa_Bridge", "why": "well-known box girder bridge"}
+  - {"name": "Cambie Bridge", "wikidata": "Q278084", "url": "https://en.wikipedia.org/wiki/Cambie_Bridge", "why": "well-known box girder bridge"}
+  - {"name": "Deutz Suspension Bridge", "wikidata": "Q316976", "url": "https://en.wikipedia.org/wiki/Deutz_Suspension_Bridge", "why": "well-known box girder bridge"}
 references: []
 ---
 

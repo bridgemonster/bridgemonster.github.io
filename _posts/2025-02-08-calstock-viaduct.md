@@ -25,13 +25,14 @@ header:
 bridge:
   name: "Calstock Viaduct"
   type: "viaduct"
-  place: "Cornwall, United Kingdom"
+  place: "Calstock, Cornwall, United Kingdom"
   country: "United Kingdom"
   country_code: "gb"
   lat: 50.4967
   lng: -4.2099
   approximate: false
   wikidata: "Q17536967"
+photo_credit: "Anepmete Wong"
 photos:
   - "/images/bridges/2025-02-08-calstock-viaduct-1.jpg"
   - "/images/bridges/2025-02-08-calstock-viaduct-2.jpg"

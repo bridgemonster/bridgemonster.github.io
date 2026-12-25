@@ -26,11 +26,12 @@ header:
   teaser: "bridges/2025-08-11-walnut-bridge-1.jpg"
 bridge:
   name: "Walnut Bridge"
-  place: "Guildford, United Kingdom"
+  type: "footbridge"
+  place: "Guildford, Surrey, United Kingdom"
   country: "United Kingdom"
   country_code: "gb"
-  lat: 51.237486
-  lng: -0.579483
+  lat: 51.2375
+  lng: -0.5795
   approximate: false
 photos:
   - "/images/bridges/2025-08-11-walnut-bridge-1.jpg"
@@ -40,9 +41,11 @@ photos:
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122153341976762503"}
 similar:
-  - {"name": "Tower Bridge", "wikidata": "Q83125", "url": "https://en.wikipedia.org/wiki/Tower_Bridge", "why": "46 km away"}
-  - {"name": "London Bridge", "wikidata": "Q130206", "url": "https://en.wikipedia.org/wiki/London_Bridge", "why": "45 km away"}
-  - {"name": "Westminster Bridge", "wikidata": "Q456960", "url": "https://en.wikipedia.org/wiki/Westminster_Bridge", "why": "43 km away"}
+  - {"name": "Millennium Bridge", "wikidata": "Q44057", "url": "https://en.wikipedia.org/wiki/Millennium_Bridge,_London", "why": "45 km away"}
+  - {"name": "Hungerford Bridge and Golden Jubilee Bridges", "wikidata": "Q1436185", "url": "https://en.wikipedia.org/wiki/Hungerford_Bridge_and_Golden_Jubilee_Bridges", "why": "44 km away"}
+  - {"name": "The Rolling Bridge", "wikidata": "Q2001686", "url": "https://en.wikipedia.org/wiki/The_Rolling_Bridge", "why": "42 km away"}
+  - {"name": "Golden Bridge", "wikidata": "Q55954790", "url": "https://en.wikipedia.org/wiki/Golden_Bridge_(Vietnam)", "why": "well-known footbridge"}
+  - {"name": "Bridge of Peace", "wikidata": "Q27574", "url": "https://en.wikipedia.org/wiki/Bridge_of_Peace", "why": "well-known footbridge"}
 references: []
 ---
 

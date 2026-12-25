@@ -24,13 +24,14 @@ header:
 bridge:
   name: "Broadway Bridge"
   type: "bascule bridge"
-  place: "Portland, United States"
+  place: "Portland, Oregon, United States"
   country: "United States"
   country_code: "us"
-  lat: 45.531873
-  lng: -122.674135
+  lat: 45.5319
+  lng: -122.674
   approximate: false
   wikidata: "Q4972421"
+photo_credit: "Suji"
 photos:
   - "/images/bridges/2025-12-11-broadway-bridge-1.jpg"
 sources:

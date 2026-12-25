@@ -13,10 +13,10 @@ bridge:
   name: "Xian Yun Bridge"
   native_name: "纤云桥"
   type: "footbridge"
-  place: "Guiwan Park, Nanshan District, China"
+  place: "Shenzhen, China"
   country: "China"
   country_code: "cn"
-  lat: 22.528348
+  lat: 22.52835
   lng: 113.89214
   approximate: true
 photo_credit: "Dr Matthew Chuo; Oct 2026"
@@ -32,8 +32,8 @@ similar:
   - {"name": "Lek Yuen Bridge", "wikidata": "Q6520551", "url": "https://en.wikipedia.org/wiki/Lek_Yuen_Bridge", "why": "35 km away"}
   - {"name": "Hong Kong–Zhuhai–Macau Bridge", "wikidata": "Q1191515", "url": "https://en.wikipedia.org/wiki/Hong_Kong%E2%80%93Zhuhai%E2%80%93Macau_Bridge", "why": "30 km away"}
   - {"name": "Tsing Ma Bridge", "wikidata": "Q16396", "url": "https://en.wikipedia.org/wiki/Tsing_Ma_Bridge", "why": "27 km away"}
+  - {"name": "ponte della Costituzione", "wikidata": "Q52501", "url": "https://en.wikipedia.org/wiki/Ponte_della_Costituzione", "why": "well-known footbridge"}
   - {"name": "Gateshead Millennium Bridge", "wikidata": "Q1930127", "url": "https://en.wikipedia.org/wiki/Gateshead_Millennium_Bridge", "why": "well-known footbridge"}
-  - {"name": "Jerusalem Chords Bridge", "wikidata": "Q1057872", "url": "https://en.wikipedia.org/wiki/Chords_Bridge", "why": "well-known footbridge"}
 references: []
 ---
 

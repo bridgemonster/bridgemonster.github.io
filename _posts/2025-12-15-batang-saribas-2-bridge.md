@@ -32,17 +32,23 @@ header:
 bridge:
   name: "Batang Saribas 2 Bridge"
   type: "box girder bridge"
+  place: "Betong, Sarawak, Malaysia"
+  country: "Malaysia"
+  country_code: "my"
+  lat: 1.686
+  lng: 111.1495
+  approximate: false
 photos:
   - "/images/bridges/2025-12-15-batang-saribas-2-bridge-1.jpg"
   - "/images/bridges/2025-12-15-batang-saribas-2-bridge-2.jpg"
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122173086296762503"}
 similar:
+  - {"name": "Batang Lupar 1 Bridge", "wikidata": "Q138679006", "url": "https://en.wikipedia.org/wiki/Batang_Lupar_1_Bridge", "why": "26 km away"}
   - {"name": "Waterloo Bridge", "wikidata": "Q501003", "url": "https://en.wikipedia.org/wiki/Waterloo_Bridge", "why": "well-known box girder bridge"}
   - {"name": "Confederation Bridge", "wikidata": "Q865076", "url": "https://en.wikipedia.org/wiki/Confederation_Bridge", "why": "well-known box girder bridge"}
   - {"name": "Koror–Babeldaob Bridge", "wikidata": "Q31374", "url": "https://en.wikipedia.org/wiki/Koror%E2%80%93Babeldaob_Bridge", "why": "well-known box girder bridge"}
   - {"name": "Urmia Lake Bridge", "wikidata": "Q7900738", "url": "https://en.wikipedia.org/wiki/Urmia_Lake_Bridge", "why": "well-known box girder bridge"}
-  - {"name": "Mjøsa Bridge", "wikidata": "Q3321650", "url": "https://en.wikipedia.org/wiki/Mj%C3%B8sa_Bridge", "why": "well-known box girder bridge"}
 references: []
 ---
 

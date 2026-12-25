@@ -17,11 +17,11 @@ header:
 bridge:
   name: "Waterloo Bridge"
   type: "box girder bridge"
-  place: "London, Greater London, United Kingdom"
+  place: "London, United Kingdom"
   country: "United Kingdom"
   country_code: "gb"
-  lat: 51.502838
-  lng: -0.112801
+  lat: 51.5084
+  lng: -0.1165
   approximate: false
   wikidata: "Q501003"
 photos:
@@ -37,8 +37,8 @@ similar:
   - {"name": "London Bridge", "wikidata": "Q130206", "url": "https://en.wikipedia.org/wiki/London_Bridge", "why": "2 km away"}
   - {"name": "Tower Bridge", "wikidata": "Q83125", "url": "https://en.wikipedia.org/wiki/Tower_Bridge", "why": "3 km away"}
   - {"name": "Westminster Bridge", "wikidata": "Q456960", "url": "https://en.wikipedia.org/wiki/Westminster_Bridge", "why": "1 km away"}
-  - {"name": "Elgin Bridge", "wikidata": "Q3396527", "url": "https://en.wikipedia.org/wiki/Elgin_Bridge_(Singapore)", "why": "well-known box girder bridge"}
   - {"name": "Cambie Bridge", "wikidata": "Q278084", "url": "https://en.wikipedia.org/wiki/Cambie_Bridge", "why": "well-known box girder bridge"}
+  - {"name": "Deutz Suspension Bridge", "wikidata": "Q316976", "url": "https://en.wikipedia.org/wiki/Deutz_Suspension_Bridge", "why": "well-known box girder bridge"}
 references:
   - {"title": "Waterloo Bridge (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Waterloo_Bridge"}
   - {"title": "Structurae entry", "url": "https://structurae.net/structures/20002236"}

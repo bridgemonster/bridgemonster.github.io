@@ -27,6 +27,13 @@ header:
 bridge:
   name: "Shuangyong Bridge"
   type: "suspension bridge"
+  place: "Liuzhou, Guangxi, China"
+  country: "China"
+  country_code: "cn"
+  lat: 24.3264
+  lng: 109.4281
+  approximate: true
+photo_credit: "James Chuo"
 photos:
   - "/images/bridges/2025-05-21-shuangyong-bridge-1.jpg"
   - "/images/bridges/2025-05-21-shuangyong-bridge-2.jpg"
@@ -34,11 +41,11 @@ photos:
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122138107274762503"}
 similar:
+  - {"name": "Guantang Bridge", "wikidata": "Q137738531", "url": "https://en.wikipedia.org/wiki/Guantang_Bridge", "why": "9 km away"}
   - {"name": "Vizcaya Bridge", "wikidata": "Q331996", "url": "https://en.wikipedia.org/wiki/Vizcaya_Bridge", "why": "well-known suspension bridge"}
   - {"name": "Manhattan Bridge", "wikidata": "Q125050", "url": "https://en.wikipedia.org/wiki/Manhattan_Bridge", "why": "well-known suspension bridge"}
   - {"name": "Fatih Sultan Mehmet Bridge", "wikidata": "Q369967", "url": "https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge", "why": "well-known suspension bridge"}
   - {"name": "Menai Suspension Bridge", "wikidata": "Q581526", "url": "https://en.wikipedia.org/wiki/Menai_Suspension_Bridge", "why": "well-known suspension bridge"}
-  - {"name": "25 de Abril Bridge", "wikidata": "Q721152", "url": "https://en.wikipedia.org/wiki/25_de_Abril_Bridge", "why": "well-known suspension bridge"}
 references: []
 ---
 

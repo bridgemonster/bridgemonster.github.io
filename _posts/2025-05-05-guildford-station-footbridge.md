@@ -27,17 +27,23 @@ header:
 bridge:
   name: "Guildford Station Footbridge"
   type: "footbridge"
+  place: "Guildford, Surrey, United Kingdom"
+  country: "United Kingdom"
+  country_code: "gb"
+  lat: 51.23701
+  lng: -0.58289
+  approximate: true
 photos:
   - "/images/bridges/2025-05-05-guildford-station-footbridge-1.jpg"
   - "/images/bridges/2025-05-05-guildford-station-footbridge-2.jpg"
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122134694186762503"}
 similar:
+  - {"name": "Millennium Bridge", "wikidata": "Q44057", "url": "https://en.wikipedia.org/wiki/Millennium_Bridge,_London", "why": "45 km away"}
+  - {"name": "Hungerford Bridge and Golden Jubilee Bridges", "wikidata": "Q1436185", "url": "https://en.wikipedia.org/wiki/Hungerford_Bridge_and_Golden_Jubilee_Bridges", "why": "44 km away"}
+  - {"name": "The Rolling Bridge", "wikidata": "Q2001686", "url": "https://en.wikipedia.org/wiki/The_Rolling_Bridge", "why": "42 km away"}
   - {"name": "Mes Bridge", "wikidata": "Q856285", "url": "https://en.wikipedia.org/wiki/Mesi_Bridge", "why": "well-known footbridge"}
   - {"name": "Puente de la Mujer", "wikidata": "Q2336867", "url": "https://en.wikipedia.org/wiki/Puente_de_la_Mujer", "why": "well-known footbridge"}
-  - {"name": "Monnow Bridge", "wikidata": "Q250115", "url": "https://en.wikipedia.org/wiki/Monnow_Bridge", "why": "well-known footbridge"}
-  - {"name": "pont Saint-Louis", "wikidata": "Q1140060", "url": "https://en.wikipedia.org/wiki/Pont_Saint-Louis", "why": "well-known footbridge"}
-  - {"name": "Charles Bridge", "wikidata": "Q204871", "url": "https://en.wikipedia.org/wiki/Charles_Bridge", "why": "well-known footbridge"}
 references: []
 ---
 

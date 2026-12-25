@@ -18,7 +18,7 @@ bridge:
   name: "Liede Bridge"
   native_name: "猎德大桥"
   type: "suspension bridge"
-  place: "Guangzhou, Guangzhou City, China"
+  place: "Guangzhou, China"
   country: "China"
   country_code: "cn"
   lat: 23.112154
@@ -34,7 +34,7 @@ similar:
   - {"name": "Humen Pearl River Bridge", "wikidata": "Q3043107", "url": "https://en.wikipedia.org/wiki/Humen_Bridge", "why": "46 km away"}
   - {"name": "Huangpu Bridge", "wikidata": "Q3055421", "url": "https://en.wikipedia.org/wiki/Huangpu_Bridge", "why": "16 km away"}
   - {"name": "Nansha Bridge", "wikidata": "Q18658447", "url": "https://en.wikipedia.org/wiki/Nansha_Bridge", "why": "33 km away"}
-  - {"name": "Elisabeth Bridge", "wikidata": "Q699098", "url": "https://en.wikipedia.org/wiki/Elisabeth_Bridge_(Budapest)", "why": "well-known suspension bridge"}
+  - {"name": "Huajiang Canyon Bridge", "wikidata": "Q117857889", "url": "https://en.wikipedia.org/wiki/Huajiang_Canyon_Bridge", "why": "well-known suspension bridge"}
   - {"name": "Tacoma Narrows Bridge (2007)", "wikidata": "Q226035", "url": "https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge", "why": "well-known suspension bridge"}
 references:
   - {"title": "Liede Bridge (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Liede_Bridge"}

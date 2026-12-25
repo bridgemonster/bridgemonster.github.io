@@ -22,6 +22,13 @@ header:
 bridge:
   name: "Chelsea Bridge"
   type: "suspension bridge"
+  place: "London, United Kingdom"
+  country: "United Kingdom"
+  country_code: "gb"
+  lat: 51.4845
+  lng: -0.1498
+  approximate: false
+  wikidata: "Q1069141"
 photos:
   - "/images/bridges/2025-10-23-chelsea-bridge-1.jpg"
   - "/images/bridges/2025-10-23-chelsea-bridge-2.jpg"
@@ -32,12 +39,14 @@ photos:
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122165711222762503"}
 similar:
+  - {"name": "Tower Bridge", "wikidata": "Q83125", "url": "https://en.wikipedia.org/wiki/Tower_Bridge", "why": "6 km away"}
+  - {"name": "Millennium Bridge", "wikidata": "Q44057", "url": "https://en.wikipedia.org/wiki/Millennium_Bridge,_London", "why": "5 km away"}
+  - {"name": "Albert Bridge", "wikidata": "Q1972207", "url": "https://en.wikipedia.org/wiki/Albert_Bridge,_London", "why": "1 km away"}
   - {"name": "Brooklyn Bridge", "wikidata": "Q125006", "url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge", "why": "well-known suspension bridge"}
   - {"name": "Akashi Kaikyō Bridge", "wikidata": "Q184213", "url": "https://en.wikipedia.org/wiki/Akashi_Kaikyo_Bridge", "why": "well-known suspension bridge"}
-  - {"name": "Bosphorus Bridge", "wikidata": "Q4484", "url": "https://en.wikipedia.org/wiki/Bosphorus_Bridge", "why": "well-known suspension bridge"}
-  - {"name": "Verrazzano-Narrows Bridge", "wikidata": "Q125673", "url": "https://en.wikipedia.org/wiki/Verrazzano%E2%80%93Narrows_Bridge", "why": "well-known suspension bridge"}
-  - {"name": "George Washington Bridge", "wikidata": "Q125821", "url": "https://en.wikipedia.org/wiki/George_Washington_Bridge", "why": "well-known suspension bridge"}
-references: []
+references:
+  - {"title": "Chelsea Bridge (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Chelsea_Bridge"}
+  - {"title": "Historic England listing", "url": "https://historicengland.org.uk/listing/the-list/list-entry/1393010"}
 ---
 
 🏛️Britain’s first self-anchored suspension bridge🌉

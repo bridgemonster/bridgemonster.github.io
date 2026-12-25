@@ -21,19 +21,29 @@ header:
   teaser: "bridges/2025-05-05-bolte-bridge-1.jpg"
 bridge:
   name: "Bolte Bridge"
-  type: "cable-stayed bridge"
+  type: "box girder bridge"
+  place: "Melbourne, Australia"
+  country: "Australia"
+  country_code: "au"
+  lat: -37.819
+  lng: 144.9323
+  approximate: false
+  wikidata: "Q2747785"
+photo_credit: "Selina Evans"
 photos:
   - "/images/bridges/2025-05-05-bolte-bridge-1.jpg"
   - "/images/bridges/2025-05-05-bolte-bridge-2.jpg"
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122134812626762503"}
 similar:
-  - {"name": "Hangzhou Bay Bridge", "wikidata": "Q326249", "url": "https://en.wikipedia.org/wiki/Hangzhou_Bay_Bridge", "why": "well-known cable-stayed bridge"}
-  - {"name": "New Europe Bridge", "wikidata": "Q1077240", "url": "https://en.wikipedia.org/wiki/New_Europe_Bridge", "why": "well-known cable-stayed bridge"}
-  - {"name": "Donghai Bridge", "wikidata": "Q338136", "url": "https://en.wikipedia.org/wiki/Donghai_Bridge", "why": "well-known cable-stayed bridge"}
-  - {"name": "Pelješac Bridge", "wikidata": "Q1155248", "url": "https://en.wikipedia.org/wiki/Pelje%C5%A1ac_Bridge", "why": "well-known cable-stayed bridge"}
-  - {"name": "Hungerford Bridge and Golden Jubilee Bridges", "wikidata": "Q1436185", "url": "https://en.wikipedia.org/wiki/Hungerford_Bridge_and_Golden_Jubilee_Bridges", "why": "well-known cable-stayed bridge"}
-references: []
+  - {"name": "Old Iron Bridge, Keilor", "wikidata": "Q56882120", "url": "https://en.wikipedia.org/wiki/Keilor_Iron_Bridge", "why": "13 km away"}
+  - {"name": "West Gate Bridge", "wikidata": "Q2564257", "url": "https://en.wikipedia.org/wiki/West_Gate_Bridge", "why": "3 km away"}
+  - {"name": "Princes Bridge", "wikidata": "Q7244436", "url": "https://en.wikipedia.org/wiki/Princes_Bridge", "why": "3 km away"}
+  - {"name": "Urmia Lake Bridge", "wikidata": "Q7900738", "url": "https://en.wikipedia.org/wiki/Urmia_Lake_Bridge", "why": "well-known box girder bridge"}
+  - {"name": "Mjøsa Bridge", "wikidata": "Q3321650", "url": "https://en.wikipedia.org/wiki/Mj%C3%B8sa_Bridge", "why": "well-known box girder bridge"}
+references:
+  - {"title": "Bolte Bridge (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Bolte_Bridge"}
+  - {"title": "Structurae entry", "url": "https://structurae.net/structures/20000634"}
 ---
 
 🖤 Many thanks to my younger sister and visual/musical artistic individual Selina Evans (@selllotape) for sending in photos of the Bolte Bridge! To complement the aesthetics of her Instagram page, a special black certificate of appreciation is enclosed. This bridge is one of my favourites—largely because of its towering pylons, which evoke the drama of long-span cable-stayed bridges, even though they serve a purely architectural role here. It would be grand to drive past them in person!

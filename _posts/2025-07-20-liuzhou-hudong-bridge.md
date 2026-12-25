@@ -27,12 +27,13 @@ bridge:
   name: "Liuzhou Hudong Bridge"
   native_name: "柳州壶东大桥"
   type: "road bridge"
-  place: "Liuzhou, Liunan, China"
+  place: "Liuzhou, Guangxi, China"
   country: "China"
   country_code: "cn"
-  lat: 24.337618
-  lng: 109.415805
+  lat: 24.3376
+  lng: 109.41566
   approximate: false
+photo_credit: "James Chuo Chung King"
 photos:
   - "/images/bridges/2025-07-20-liuzhou-hudong-bridge-1.jpg"
   - "/images/bridges/2025-07-20-liuzhou-hudong-bridge-2.jpg"

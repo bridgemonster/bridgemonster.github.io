@@ -17,12 +17,13 @@ header:
 bridge:
   name: "Bedser Bridge"
   type: "footbridge"
-  place: "Woking, United Kingdom"
+  place: "Woking, Surrey, United Kingdom"
   country: "United Kingdom"
   country_code: "gb"
-  lat: 51.321291
-  lng: -0.560052
+  lat: 51.3212
+  lng: -0.56
   approximate: false
+photo_credit: "Dr Qili Fang"
 photos:
   - "/images/bridges/2026-03-27-bedser-bridge-1.jpg"
   - "/images/bridges/2026-03-27-bedser-bridge-2.jpg"
@@ -35,7 +36,7 @@ similar:
   - {"name": "Hungerford Bridge and Golden Jubilee Bridges", "wikidata": "Q1436185", "url": "https://en.wikipedia.org/wiki/Hungerford_Bridge_and_Golden_Jubilee_Bridges", "why": "37 km away"}
   - {"name": "The Rolling Bridge", "wikidata": "Q2001686", "url": "https://en.wikipedia.org/wiki/The_Rolling_Bridge", "why": "35 km away"}
   - {"name": "Jerusalem Chords Bridge", "wikidata": "Q1057872", "url": "https://en.wikipedia.org/wiki/Chords_Bridge", "why": "well-known footbridge"}
-  - {"name": "Bridge of Peace", "wikidata": "Q27574", "url": "https://en.wikipedia.org/wiki/Bridge_of_Peace", "why": "well-known footbridge"}
+  - {"name": "ponte della Costituzione", "wikidata": "Q52501", "url": "https://en.wikipedia.org/wiki/Ponte_della_Costituzione", "why": "well-known footbridge"}
 references: []
 ---
 

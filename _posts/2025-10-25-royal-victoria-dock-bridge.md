@@ -36,7 +36,15 @@ header:
   teaser: "bridges/2025-10-25-royal-victoria-dock-bridge-1.jpg"
 bridge:
   name: "Royal Victoria Dock Bridge"
-  type: "footbridge"
+  type: "truss bridge"
+  place: "London, United Kingdom"
+  country: "United Kingdom"
+  country_code: "gb"
+  lat: 51.5062
+  lng: 0.0262
+  approximate: false
+  wikidata: "Q7374966"
+photo_credit: "Dr João Sio"
 photos:
   - "/images/bridges/2025-10-25-royal-victoria-dock-bridge-1.jpg"
   - "/images/bridges/2025-10-25-royal-victoria-dock-bridge-2.jpg"
@@ -47,12 +55,14 @@ photos:
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122166009536762503"}
 similar:
-  - {"name": "Ponte Sant'Angelo", "wikidata": "Q870476", "url": "https://en.wikipedia.org/wiki/Ponte_Sant%27Angelo", "why": "well-known footbridge"}
-  - {"name": "Pont des Arts", "wikidata": "Q1329141", "url": "https://en.wikipedia.org/wiki/Pont_des_Arts", "why": "well-known footbridge"}
-  - {"name": "Danube Bridge", "wikidata": "Q203004", "url": "https://en.wikipedia.org/wiki/Danube_Bridge", "why": "well-known footbridge"}
-  - {"name": "Chapel Bridge", "wikidata": "Q25225", "url": "https://en.wikipedia.org/wiki/Kapellbr%C3%BCcke", "why": "well-known footbridge"}
-  - {"name": "Stone Bridge in Skopje", "wikidata": "Q1780883", "url": "https://en.wikipedia.org/wiki/Stone_Bridge_(Skopje)", "why": "well-known footbridge"}
-references: []
+  - {"name": "Blackfriars Railway Bridge", "wikidata": "Q880838", "url": "https://en.wikipedia.org/wiki/Blackfriars_Railway_Bridge", "why": "9 km away"}
+  - {"name": "The Rolling Bridge", "wikidata": "Q2001686", "url": "https://en.wikipedia.org/wiki/The_Rolling_Bridge", "why": "14 km away"}
+  - {"name": "Tower Bridge", "wikidata": "Q83125", "url": "https://en.wikipedia.org/wiki/Tower_Bridge", "why": "7 km away"}
+  - {"name": "Glienicke Bridge", "wikidata": "Q694708", "url": "https://en.wikipedia.org/wiki/Glienicke_Bridge", "why": "well-known truss bridge"}
+  - {"name": "Quebec Bridge", "wikidata": "Q1427489", "url": "https://en.wikipedia.org/wiki/Quebec_Bridge", "why": "well-known truss bridge"}
+references:
+  - {"title": "Royal Victoria Dock Bridge (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Royal_Victoria_Dock_Bridge"}
+  - {"title": "Structurae entry", "url": "https://structurae.net/structures/20000610"}
 ---
 
 Visually counterintuitive!

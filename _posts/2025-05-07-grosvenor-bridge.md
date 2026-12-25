@@ -28,11 +28,11 @@ header:
 bridge:
   name: "Grosvenor Bridge"
   type: "arch bridge"
-  place: "London, Greater London, United Kingdom"
+  place: "London, United Kingdom"
   country: "United Kingdom"
   country_code: "gb"
-  lat: 51.484349
-  lng: -0.147354
+  lat: 51.4848
+  lng: -0.1474
   approximate: false
   wikidata: "Q693731"
 photos:

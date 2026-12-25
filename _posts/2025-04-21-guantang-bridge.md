@@ -31,9 +31,11 @@ bridge:
   place: "Liuzhou, Guangxi, China"
   country: "China"
   country_code: "cn"
-  lat: 25.000999
-  lng: 109.341425
-  approximate: true
+  lat: 24.38493
+  lng: 109.49435
+  approximate: false
+  wikidata: "Q137738531"
+photo_credit: "James Chuo"
 photos:
   - "/images/bridges/2025-04-21-guantang-bridge-1.jpg"
   - "/images/bridges/2025-04-21-guantang-bridge-2.jpg"
@@ -49,7 +51,8 @@ similar:
   - {"name": "Si-o-se Pol", "wikidata": "Q667674", "url": "https://en.wikipedia.org/wiki/Si-o-se-pol", "why": "well-known arch bridge"}
   - {"name": "Southwark Bridge", "wikidata": "Q1324578", "url": "https://en.wikipedia.org/wiki/Southwark_Bridge", "why": "well-known arch bridge"}
   - {"name": "Lambeth Bridge", "wikidata": "Q1130666", "url": "https://en.wikipedia.org/wiki/Lambeth_Bridge", "why": "well-known arch bridge"}
-references: []
+references:
+  - {"title": "Guantang Bridge (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Guantang_Bridge"}
 ---
 
 Thank you, James Chuo (@jameschuo), for sending in these photos so that others can admire this beautiful bridge! Please accept a humble certificate of appreciation.

@@ -67,6 +67,8 @@ NAME = re.compile(
     rf"|\b{CAP}(?: (?:{CAP}|\d+\w*|of|the|de|and|&)){{0,5}} {KIND}\b"
     rf"|\b(?:Pont|Ponte|Puente)(?: (?:{CAP}|de|du|des|la|le|di|del|dei|della)){{1,5}}"
 )
+POINT = re.compile(r"(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})(?!\d)")
+CREDIT = re.compile(r"(?:^\s*[📷📸🎥]\ufe0f?\s*(?=\w[^|\n]*\|)|photo credit:\s*)([^|\n]+)", re.I | re.M)
 MONTHS = ("January February March April May June July August September "
           "October November December").split()
 
@@ -173,6 +175,9 @@ def parse_caption(caption):
             pin = line.lstrip("📍\ufe0f ").rstrip(" .")
         else:
             lines.append(line)
+    if not credit and (match := CREDIT.search(caption)):  # such as "📷 Ida Phang (@ida) | Feb 2025 | 📍 4.8862, 115.0835"
+        credit = re.sub(r"\s*\(@[^)]*\)", "", match.group(1)).strip(" .") or None
+    points = [(float(a), float(b)) for a, b in POINT.findall(caption) if abs(float(a)) <= 90 and abs(float(b)) <= 180]
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
     name = native = place = None
@@ -205,7 +210,7 @@ def parse_caption(caption):
         kind = "footbridge"
     title = name or re.split(r"[.!?\n]", text)[0][:70].strip() or "Bridge"
     return {"text": text, "tags": tags, "credit": credit, "name": name, "native": native,
-            "place": place, "type": kind, "title": title}
+            "place": place, "type": kind, "title": title, "point": points[-1] if points else None}
 
 
 # --- Finding the bridge -------------------------------------------------------
@@ -219,9 +224,16 @@ def distance_km(a, b):
 def geocode(query):
     results = fetch("https://nominatim.openstreetmap.org/search",
                     {"q": query, "format": "jsonv2", "limit": 1, "addressdetails": 1, "accept-language": "en"})
-    if not results:
-        return None
-    result = results[0]
+    return describe(results[0]) if results else None
+
+
+def reverse_geocode(point):
+    result = fetch("https://nominatim.openstreetmap.org/reverse",
+                   {"lat": point[0], "lon": point[1], "format": "jsonv2", "zoom": 12, "accept-language": "en"})
+    return {**describe(result), "point": point}
+
+
+def describe(result):
     address = result["address"]
     region = address.get("ISO3166-2-lvl3", "")
     country, code = address.get("country"), address.get("country_code")
@@ -232,7 +244,12 @@ def geocode(query):
 
 
 def locate(info):
-    """Return (location, approximate). The bridge itself is tried before its town."""
+    """Return (location, approximate). Coordinates in the caption win, then the bridge itself, then its town."""
+    if info["point"]:
+        try:
+            return reverse_geocode(info["point"]), False
+        except (RuntimeError, OSError, LookupError):  # still worth a pin without the name of the town
+            return {"point": info["point"], "city": None, "country": None, "code": None}, False
     town = geocode(info["place"]) if info["place"] else None
     queries = [info["native"]]
     if info["name"] and info["place"]:
@@ -387,15 +404,26 @@ def post_files(root):
     return sorted((root / "_posts").glob("*.md"))
 
 
-def same_bridge_file(post, slug, root):
-    """An existing post for the same bridge from another platform, within two weeks."""
+def opening(markdown):
+    """The first letters of a caption, to recognise it again after its post was given a new title."""
+    return re.sub(r"[\W_]+", "", markdown)[:80]
+
+
+def same_bridge_file(post, slug, text, root):
+    """An existing post from another platform within two weeks, with the same caption or else the same title."""
     day = datetime.fromisoformat(post["time"][:10])
+    start, same_title = opening(caption_markdown(text)), None
     for path in post_files(root):
-        match = re.fullmatch(rf"(\d{{4}}-\d\d-\d\d)-{re.escape(slug)}(?:-\d+)?", path.stem)
-        if match and abs((datetime.fromisoformat(match.group(1)) - day).days) <= 14:
-            if f'"platform": "{post["platform"]}"' not in path.read_text(encoding="utf-8"):
-                return path
-    return None
+        if abs((datetime.fromisoformat(path.stem[:10]) - day).days) > 14:
+            continue
+        content = path.read_text(encoding="utf-8")
+        if f'"platform": "{post["platform"]}"' in content:
+            continue
+        if len(start) >= 20 and opening(content.split("\n---\n", 1)[-1]) == start:
+            return path
+        if re.fullmatch(rf"{re.escape(slug)}(?:-\d+)?", path.stem[11:]):
+            same_title = same_title or path
+    return same_title
 
 
 def fill_photos(path, post, root):
@@ -415,7 +443,7 @@ def import_post(post, root):
     slug = slugify(info["title"])
     source = {"platform": post["platform"], "url": post["url"]}
 
-    if existing := same_bridge_file(post, slug, root):
+    if existing := same_bridge_file(post, slug, info["text"], root):
         text = existing.read_text(encoding="utf-8")
         line = "  - " + json.dumps(source, ensure_ascii=False)
         existing.write_text(text.replace("\nsources:\n", f"\nsources:\n{line}\n", 1), encoding="utf-8")
@@ -438,14 +466,16 @@ def import_post(post, root):
         # A lookup service is down or sent something unexpected: keep the post, flag it.
         notes.append(f"a lookup failed ({error!r:.200})")
 
-    base, number = f"{post['time'][:10]}-{slug}", 2
-    stem = base
-    while (root / f"_posts/{stem}.md").exists():
-        stem, number = f"{base}-{number}", number + 1
+    # The date is not part of a post's web address, so the rest of the name must be unique.
+    taken = {path.stem[11:] for path in post_files(root)}
+    unique, number = slug, 2
+    while unique in taken:
+        unique, number = f"{slug}-{number}", number + 1
+    stem = f"{post['time'][:10]}-{unique}"
 
     bridge = {"name": info["name"], "native_name": info["native"], "type": info["type"]}
     if location:
-        town = (info["place"] or "").split(",")[0].strip()
+        town = "" if info["point"] else (info["place"] or "").split(",")[0].strip()
         parts = [p for p in (town, location["city"], location["country"]) if p]
         bridge.update(place=", ".join(dict.fromkeys(parts)), country=location["country"],
                       country_code=location["code"], lat=round(location["point"][0], 6),

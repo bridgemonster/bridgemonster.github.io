@@ -12,12 +12,13 @@ header:
 bridge:
   name: "Bau Bicentennial Bridge"
   type: "suspension bridge"
-  place: "Bau, Malaysia"
+  place: "Bau, Sarawak, Malaysia"
   country: "Malaysia"
   country_code: "my"
-  lat: 1.417864
-  lng: 110.155334
-  approximate: true
+  lat: 1.4137
+  lng: 110.1524
+  approximate: false
+photo_credit: "Dr Tyrone Chen"
 photos:
   - "/images/bridges/2026-02-23-bau-bicentennial-bridge-1.jpg"
   - "/images/bridges/2026-02-23-bau-bicentennial-bridge-2.jpg"
@@ -29,10 +30,10 @@ sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122185003016762503"}
 similar:
   - {"name": "Darul Hana Bridge", "wikidata": "Q135656709", "url": "https://en.wikipedia.org/wiki/Darul_Hana_Bridge", "why": "27 km away"}
-  - {"name": "Satok Bridge", "wikidata": "Q7426342", "url": "https://en.wikipedia.org/wiki/Satok_Suspension_Bridge", "why": "24 km away"}
-  - {"name": "Sungai Sarawak Regulation Scheme", "wikidata": "Q7640176", "url": "https://en.wikipedia.org/wiki/Sungai_Sarawak_Regulation_Scheme", "why": "33 km away"}
+  - {"name": "Satok Bridge", "wikidata": "Q7426342", "url": "https://en.wikipedia.org/wiki/Satok_Suspension_Bridge", "why": "25 km away"}
+  - {"name": "Sungai Sarawak Regulation Scheme", "wikidata": "Q7640176", "url": "https://en.wikipedia.org/wiki/Sungai_Sarawak_Regulation_Scheme", "why": "34 km away"}
   - {"name": "Elisabeth Bridge", "wikidata": "Q699098", "url": "https://en.wikipedia.org/wiki/Elisabeth_Bridge_(Budapest)", "why": "well-known suspension bridge"}
-  - {"name": "Rainbow Bridge", "wikidata": "Q1046736", "url": "https://en.wikipedia.org/wiki/Rainbow_Bridge_(Tokyo)", "why": "well-known suspension bridge"}
+  - {"name": "Tacoma Narrows Bridge (2007)", "wikidata": "Q226035", "url": "https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge", "why": "well-known suspension bridge"}
 references: []
 ---
 

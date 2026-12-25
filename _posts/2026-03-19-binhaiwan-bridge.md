@@ -16,8 +16,8 @@ bridge:
   place: "Dongguan, China"
   country: "China"
   country_code: "cn"
-  lat: 22.753444
-  lng: 113.713866
+  lat: 22.7533
+  lng: 113.7136
   approximate: false
   wikidata: "Q138866903"
 photos:

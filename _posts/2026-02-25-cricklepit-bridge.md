@@ -20,8 +20,8 @@ bridge:
   place: "Exeter, United Kingdom"
   country: "United Kingdom"
   country_code: "gb"
-  lat: 50.717832
-  lng: -3.53191
+  lat: 50.7178
+  lng: -3.5319
   approximate: false
 photos:
   - "/images/bridges/2026-02-25-cricklepit-bridge-1.jpg"
@@ -36,7 +36,7 @@ similar:
   - {"name": "Tarr Steps", "wikidata": "Q17530233", "url": "https://en.wikipedia.org/wiki/Tarr_Steps", "why": "40 km away"}
   - {"name": "Old Exe Bridge", "wikidata": "Q17665247", "url": "https://en.wikipedia.org/wiki/Old_Exe_Bridge", "why": "1 km away"}
   - {"name": "Meldon Viaduct", "wikidata": "Q16895021", "url": "https://en.wikipedia.org/wiki/Meldon_Viaduct", "why": "35 km away"}
-  - {"name": "Mackinac Bridge", "wikidata": "Q12568", "url": "https://en.wikipedia.org/wiki/Mackinac_Bridge", "why": "well-known suspension bridge"}
+  - {"name": "Severn Bridge", "wikidata": "Q1850537", "url": "https://en.wikipedia.org/wiki/Severn_Bridge", "why": "well-known suspension bridge"}
   - {"name": "Clifton Suspension Bridge", "wikidata": "Q162170", "url": "https://en.wikipedia.org/wiki/Clifton_Suspension_Bridge", "why": "well-known suspension bridge"}
 references: []
 ---

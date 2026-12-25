@@ -16,24 +16,24 @@ header:
   teaser: "bridges/2025-12-19-broadford-road-bridge-1.jpg"
 bridge:
   name: "Broadford Road Bridge"
-  type: "footbridge"
-  place: "Surrey, United Kingdom"
+  type: "truss bridge"
+  place: "Shalford, Surrey, United Kingdom"
   country: "United Kingdom"
   country_code: "gb"
-  lat: 51.271532
-  lng: -0.341452
-  approximate: true
+  lat: 51.2112
+  lng: -0.5739
+  approximate: false
 photos:
   - "/images/bridges/2025-12-19-broadford-road-bridge-1.jpg"
   - "/images/bridges/2025-12-19-broadford-road-bridge-2.jpg"
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122173745750762503"}
 similar:
-  - {"name": "Millennium Bridge", "wikidata": "Q44057", "url": "https://en.wikipedia.org/wiki/Millennium_Bridge,_London", "why": "31 km away"}
-  - {"name": "Hungerford Bridge and Golden Jubilee Bridges", "wikidata": "Q1436185", "url": "https://en.wikipedia.org/wiki/Hungerford_Bridge_and_Golden_Jubilee_Bridges", "why": "30 km away"}
-  - {"name": "The Rolling Bridge", "wikidata": "Q2001686", "url": "https://en.wikipedia.org/wiki/The_Rolling_Bridge", "why": "30 km away"}
-  - {"name": "Jerusalem Chords Bridge", "wikidata": "Q1057872", "url": "https://en.wikipedia.org/wiki/Chords_Bridge", "why": "well-known footbridge"}
-  - {"name": "Bridge of Peace", "wikidata": "Q27574", "url": "https://en.wikipedia.org/wiki/Bridge_of_Peace", "why": "well-known footbridge"}
+  - {"name": "Blackfriars Railway Bridge", "wikidata": "Q880838", "url": "https://en.wikipedia.org/wiki/Blackfriars_Railway_Bridge", "why": "47 km away"}
+  - {"name": "The Rolling Bridge", "wikidata": "Q2001686", "url": "https://en.wikipedia.org/wiki/The_Rolling_Bridge", "why": "44 km away"}
+  - {"name": "Tower Bridge", "wikidata": "Q83125", "url": "https://en.wikipedia.org/wiki/Tower_Bridge", "why": "48 km away"}
+  - {"name": "Korea–Russia Friendship Bridge", "wikidata": "Q30901234", "url": "https://en.wikipedia.org/wiki/Korea%E2%80%93Russia_Friendship_Bridge", "why": "well-known truss bridge"}
+  - {"name": "Padma Bridge", "wikidata": "Q7123825", "url": "https://en.wikipedia.org/wiki/Padma_Bridge", "why": "well-known truss bridge"}
 references: []
 ---
 

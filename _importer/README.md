@@ -35,6 +35,10 @@ The importer looks for a name such as "Tower Bridge" or "Footbridge KF124", a lo
 
     📍 Tower Bridge, London, UK
 
+Coordinates anywhere in the caption are used as they are, and a line like this one also sets the photo credit:
+
+    📷 Dr Matthew Chuo | 📅 Mar 2025 | 📍 51.5055, -0.0754
+
 ## Files
 
 - `import_bridges.py`: the importer. `--from-json` and `--root` run it on saved posts in another folder.

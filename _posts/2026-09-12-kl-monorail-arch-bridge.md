@@ -17,6 +17,12 @@ header:
 bridge:
   name: "KL Monorail Arch Bridge"
   type: "arch bridge"
+  place: "Kuala Lumpur, Malaysia"
+  country: "Malaysia"
+  country_code: "my"
+  lat: 3.156
+  lng: 101.7049
+  approximate: true
 photos:
   - "/images/bridges/2026-09-12-kl-monorail-arch-bridge-1.jpg"
   - "/images/bridges/2026-09-12-kl-monorail-arch-bridge-2.jpg"
@@ -27,10 +33,10 @@ photos:
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122210113448762503"}
 similar:
+  - {"name": "Putra Bridge", "wikidata": "Q7262398", "url": "https://en.wikipedia.org/wiki/Putra_Bridge", "why": "25 km away"}
+  - {"name": "Seri Wawasan Bridge", "wikidata": "Q7355052", "url": "https://en.wikipedia.org/wiki/Seri_Wawasan_Bridge", "why": "25 km away"}
+  - {"name": "Saloma Link", "wikidata": "Q85513950", "url": "https://en.wikipedia.org/wiki/Saloma_Link", "why": "1 km away"}
   - {"name": "Hohenzollern Bridge", "wikidata": "Q696762", "url": "https://en.wikipedia.org/wiki/Hohenzollern_Bridge", "why": "well-known arch bridge"}
-  - {"name": "Pont d'Iéna", "wikidata": "Q540781", "url": "https://en.wikipedia.org/wiki/Pont_d%27I%C3%A9na", "why": "well-known arch bridge"}
-  - {"name": "Pont Mirabeau", "wikidata": "Q291093", "url": "https://en.wikipedia.org/wiki/Pont_Mirabeau", "why": "well-known arch bridge"}
-  - {"name": "Ponte della Libertà", "wikidata": "Q1134699", "url": "https://en.wikipedia.org/wiki/Ponte_della_Libert%C3%A0", "why": "well-known arch bridge"}
   - {"name": "Khaju Bridge", "wikidata": "Q1740490", "url": "https://en.wikipedia.org/wiki/Khaju_Bridge", "why": "well-known arch bridge"}
 references: []
 ---

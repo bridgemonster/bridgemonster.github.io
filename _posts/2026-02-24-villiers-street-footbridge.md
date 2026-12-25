@@ -12,6 +12,12 @@ header:
 bridge:
   name: "Villiers Street Footbridge"
   type: "footbridge"
+  place: "London, United Kingdom"
+  country: "United Kingdom"
+  country_code: "gb"
+  lat: 51.5082
+  lng: -0.124
+  approximate: false
 photos:
   - "/images/bridges/2026-02-24-villiers-street-footbridge-1.jpg"
   - "/images/bridges/2026-02-24-villiers-street-footbridge-2.jpg"
@@ -21,11 +27,11 @@ photos:
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122185158950762503"}
 similar:
+  - {"name": "Millennium Bridge", "wikidata": "Q44057", "url": "https://en.wikipedia.org/wiki/Millennium_Bridge,_London", "why": "2 km away"}
+  - {"name": "Hungerford Bridge and Golden Jubilee Bridges", "wikidata": "Q1436185", "url": "https://en.wikipedia.org/wiki/Hungerford_Bridge_and_Golden_Jubilee_Bridges", "why": "1 km away"}
+  - {"name": "The Rolling Bridge", "wikidata": "Q2001686", "url": "https://en.wikipedia.org/wiki/The_Rolling_Bridge", "why": "4 km away"}
   - {"name": "Jerusalem Chords Bridge", "wikidata": "Q1057872", "url": "https://en.wikipedia.org/wiki/Chords_Bridge", "why": "well-known footbridge"}
-  - {"name": "Bridge of Peace", "wikidata": "Q27574", "url": "https://en.wikipedia.org/wiki/Bridge_of_Peace", "why": "well-known footbridge"}
   - {"name": "ponte della Costituzione", "wikidata": "Q52501", "url": "https://en.wikipedia.org/wiki/Ponte_della_Costituzione", "why": "well-known footbridge"}
-  - {"name": "Mes Bridge", "wikidata": "Q856285", "url": "https://en.wikipedia.org/wiki/Mesi_Bridge", "why": "well-known footbridge"}
-  - {"name": "Three Countries Bridge", "wikidata": "Q205682", "url": "https://en.wikipedia.org/wiki/Three_Countries_Bridge", "why": "well-known footbridge"}
 references: []
 ---
 

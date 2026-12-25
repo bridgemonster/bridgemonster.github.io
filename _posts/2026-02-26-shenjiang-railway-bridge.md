@@ -17,16 +17,23 @@ header:
 bridge:
   name: "Shenjiang Railway Bridge"
   type: "viaduct"
+  place: "Dongguan, China"
+  country: "China"
+  country_code: "cn"
+  lat: 22.7631
+  lng: 113.7339
+  approximate: false
+photo_credit: "Gary Fang"
 photos:
   - "/images/bridges/2026-02-26-shenjiang-railway-bridge-1.jpg"
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/reel/779279775231721/"}
 similar:
+  - {"name": "Nansha Bridge", "wikidata": "Q18658447", "url": "https://en.wikipedia.org/wiki/Nansha_Bridge", "why": "25 km away"}
+  - {"name": "Humen Pearl River Bridge", "wikidata": "Q3043107", "url": "https://en.wikipedia.org/wiki/Humen_Bridge", "why": "13 km away"}
+  - {"name": "Huangpu Bridge", "wikidata": "Q3055421", "url": "https://en.wikipedia.org/wiki/Huangpu_Bridge", "why": "43 km away"}
   - {"name": "Viaur Viaduct", "wikidata": "Q835647", "url": "https://en.wikipedia.org/wiki/Viaur_Viaduct", "why": "well-known viaduct"}
   - {"name": "Viaduc des arts", "wikidata": "Q749491", "url": "https://en.wikipedia.org/wiki/Viaduc_des_Arts", "why": "well-known viaduct"}
-  - {"name": "Vasco da Gama Bridge", "wikidata": "Q233737", "url": "https://en.wikipedia.org/wiki/Vasco_da_Gama_Bridge", "why": "well-known viaduct"}
-  - {"name": "Polcevera Viaduct", "wikidata": "Q3907993", "url": "https://en.wikipedia.org/wiki/Ponte_Morandi", "why": "well-known viaduct"}
-  - {"name": "Garabit Viaduct", "wikidata": "Q1333442", "url": "https://en.wikipedia.org/wiki/Garabit_viaduct", "why": "well-known viaduct"}
 references: []
 ---
 

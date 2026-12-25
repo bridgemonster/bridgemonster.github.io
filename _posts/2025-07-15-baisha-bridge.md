@@ -37,9 +37,11 @@ bridge:
   place: "Liuzhou, Guangxi, China"
   country: "China"
   country_code: "cn"
-  lat: 25.000999
-  lng: 109.341425
-  approximate: true
+  lat: 24.3506
+  lng: 109.4169
+  approximate: false
+  wikidata: "Q138785601"
+photo_credit: "James Chuo Chung King"
 photos:
   - "/images/bridges/2025-07-15-baisha-bridge-1.jpg"
   - "/images/bridges/2025-07-15-baisha-bridge-2.jpg"
@@ -47,11 +49,11 @@ photos:
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122148015986762503"}
 similar:
+  - {"name": "Guantang Bridge", "wikidata": "Q137738531", "url": "https://en.wikipedia.org/wiki/Guantang_Bridge", "why": "9 km away"}
   - {"name": "Polcevera Viaduct", "wikidata": "Q3907993", "url": "https://en.wikipedia.org/wiki/Ponte_Morandi", "why": "well-known cable-stayed bridge"}
   - {"name": "Bridge of the Americas", "wikidata": "Q216061", "url": "https://en.wikipedia.org/wiki/Bridge_of_the_Americas", "why": "well-known cable-stayed bridge"}
   - {"name": "Bridge of the Slovak National Uprising", "wikidata": "Q837291", "url": "https://en.wikipedia.org/wiki/Most_SNP", "why": "well-known cable-stayed bridge"}
   - {"name": "Pont de Normandie", "wikidata": "Q504710", "url": "https://en.wikipedia.org/wiki/Pont_de_Normandie", "why": "well-known cable-stayed bridge"}
-  - {"name": "Hangzhou Bay Bridge", "wikidata": "Q326249", "url": "https://en.wikipedia.org/wiki/Hangzhou_Bay_Bridge", "why": "well-known cable-stayed bridge"}
 references: []
 ---
 

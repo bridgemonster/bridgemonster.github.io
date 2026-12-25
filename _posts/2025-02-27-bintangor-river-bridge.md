@@ -12,6 +12,13 @@ header:
 bridge:
   name: "Bintangor River Bridge"
   type: "cable-stayed bridge"
+  place: "Kuching, Sarawak, Malaysia"
+  country: "Malaysia"
+  country_code: "my"
+  lat: 1.55768
+  lng: 110.33668
+  approximate: false
+photo_credit: "Wakerder Raw"
 photos:
   - "/images/bridges/2025-02-27-bintangor-river-bridge-1.jpg"
   - "/images/bridges/2025-02-27-bintangor-river-bridge-2.jpg"
@@ -19,11 +26,11 @@ photos:
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122118580076762503"}
 similar:
+  - {"name": "Darul Hana Bridge", "wikidata": "Q135656709", "url": "https://en.wikipedia.org/wiki/Darul_Hana_Bridge", "why": "1 km away"}
+  - {"name": "Satok Bridge", "wikidata": "Q7426342", "url": "https://en.wikipedia.org/wiki/Satok_Suspension_Bridge", "why": "1 km away"}
+  - {"name": "Sungai Sarawak Regulation Scheme", "wikidata": "Q7640176", "url": "https://en.wikipedia.org/wiki/Sungai_Sarawak_Regulation_Scheme", "why": "8 km away"}
   - {"name": "Rio-Antirrio bridge", "wikidata": "Q48353", "url": "https://en.wikipedia.org/wiki/Rio%E2%80%93Antirrio_Bridge", "why": "well-known cable-stayed bridge"}
   - {"name": "Russky Bridge", "wikidata": "Q209710", "url": "https://en.wikipedia.org/wiki/Russky_Bridge", "why": "well-known cable-stayed bridge"}
-  - {"name": "Polcevera Viaduct", "wikidata": "Q3907993", "url": "https://en.wikipedia.org/wiki/Ponte_Morandi", "why": "well-known cable-stayed bridge"}
-  - {"name": "Bridge of the Americas", "wikidata": "Q216061", "url": "https://en.wikipedia.org/wiki/Bridge_of_the_Americas", "why": "well-known cable-stayed bridge"}
-  - {"name": "Bridge of the Slovak National Uprising", "wikidata": "Q837291", "url": "https://en.wikipedia.org/wiki/Most_SNP", "why": "well-known cable-stayed bridge"}
 references: []
 ---
 

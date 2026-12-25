@@ -25,7 +25,14 @@ header:
   teaser: "bridges/2025-02-08-millau-viaduct-1.jpg"
 bridge:
   name: "Millau Viaduct"
-  type: "viaduct"
+  type: "cable-stayed bridge"
+  place: "Millau, France"
+  country: "France"
+  country_code: "fr"
+  lat: 44.07993
+  lng: 3.0225
+  approximate: false
+  wikidata: "Q99236"
 photos:
   - "/images/bridges/2025-02-08-millau-viaduct-1.jpg"
   - "/images/bridges/2025-02-08-millau-viaduct-2.jpg"
@@ -36,12 +43,15 @@ photos:
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122100548234762503"}
 similar:
-  - {"name": "Garabit Viaduct", "wikidata": "Q1333442", "url": "https://en.wikipedia.org/wiki/Garabit_viaduct", "why": "well-known viaduct"}
-  - {"name": "Brusio spiral viaduct", "wikidata": "Q850305", "url": "https://en.wikipedia.org/wiki/Brusio_spiral_viaduct", "why": "well-known viaduct"}
-  - {"name": "Runyang Yangtze River Bridge", "wikidata": "Q1430275", "url": "https://en.wikipedia.org/wiki/Runyang_Yangtze_River_Bridge", "why": "well-known viaduct"}
-  - {"name": "Črni Kal Viaduct", "wikidata": "Q1085897", "url": "https://en.wikipedia.org/wiki/%C4%8Crni_Kal_Viaduct", "why": "well-known viaduct"}
-  - {"name": "Genoa-Saint George viaduct", "wikidata": "Q84709324", "url": "https://en.wikipedia.org/wiki/Genoa-Saint_George_Bridge", "why": "well-known viaduct"}
-references: []
+  - {"name": "Vasco da Gama Bridge", "wikidata": "Q233737", "url": "https://en.wikipedia.org/wiki/Vasco_da_Gama_Bridge", "why": "also by Michel Virlogeux"}
+  - {"name": "Millennium Bridge", "wikidata": "Q44057", "url": "https://en.wikipedia.org/wiki/Millennium_Bridge,_London", "why": "also by Norman Foster"}
+  - {"name": "Verrières Viaduct", "wikidata": "Q18380169", "url": "https://en.wikipedia.org/wiki/Verri%C3%A8res_Viaduct", "why": "14 km away"}
+  - {"name": "Øresund Bridge", "wikidata": "Q297871", "url": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge", "why": "well-known cable-stayed bridge"}
+  - {"name": "Rio-Antirrio bridge", "wikidata": "Q48353", "url": "https://en.wikipedia.org/wiki/Rio%E2%80%93Antirrio_Bridge", "why": "well-known cable-stayed bridge"}
+references:
+  - {"title": "Millau Viaduct (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Millau_Viaduct"}
+  - {"title": "Official website", "url": "https://leviaducdemillau.com"}
+  - {"title": "Structurae entry", "url": "https://structurae.net/structures/20000351"}
 ---
 
 🚗🌉 The Millau Viaduct: Taller than the Eiffel Tower?! 😲  

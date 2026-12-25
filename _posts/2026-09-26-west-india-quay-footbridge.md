@@ -17,7 +17,7 @@ header:
 bridge:
   name: "West India Quay Footbridge"
   type: "footbridge"
-  place: "Canary Wharf, Greater London, United Kingdom"
+  place: "Canary Wharf, London, United Kingdom"
   country: "United Kingdom"
   country_code: "gb"
   lat: 51.506595
@@ -33,8 +33,8 @@ similar:
   - {"name": "Millennium Bridge", "wikidata": "Q44057", "url": "https://en.wikipedia.org/wiki/Millennium_Bridge,_London", "why": "5 km away"}
   - {"name": "Hungerford Bridge and Golden Jubilee Bridges", "wikidata": "Q1436185", "url": "https://en.wikipedia.org/wiki/Hungerford_Bridge_and_Golden_Jubilee_Bridges", "why": "7 km away"}
   - {"name": "The Rolling Bridge", "wikidata": "Q2001686", "url": "https://en.wikipedia.org/wiki/The_Rolling_Bridge", "why": "11 km away"}
-  - {"name": "ponte della Costituzione", "wikidata": "Q52501", "url": "https://en.wikipedia.org/wiki/Ponte_della_Costituzione", "why": "well-known footbridge"}
   - {"name": "Bridge of Peace", "wikidata": "Q27574", "url": "https://en.wikipedia.org/wiki/Bridge_of_Peace", "why": "well-known footbridge"}
+  - {"name": "Jerusalem Chords Bridge", "wikidata": "Q1057872", "url": "https://en.wikipedia.org/wiki/Chords_Bridge", "why": "well-known footbridge"}
 references:
   - {"title": "Structurae entry", "url": "https://structurae.net/structures/20000608"}
 ---

@@ -16,17 +16,23 @@ header:
   teaser: "bridges/2026-03-23-curzon-2-viaduct-1.jpg"
 bridge:
   name: "Curzon 2 Viaduct"
-  type: "viaduct"
+  type: "truss bridge"
+  place: "Birmingham, United Kingdom"
+  country: "United Kingdom"
+  country_code: "gb"
+  lat: 52.4842
+  lng: -1.8741
+  approximate: false
 photos:
   - "/images/bridges/2026-03-23-curzon-2-viaduct-1.jpg"
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/reel/912769861656683/"}
 similar:
-  - {"name": "Črni Kal Viaduct", "wikidata": "Q1085897", "url": "https://en.wikipedia.org/wiki/%C4%8Crni_Kal_Viaduct", "why": "well-known viaduct"}
-  - {"name": "Genoa-Saint George viaduct", "wikidata": "Q84709324", "url": "https://en.wikipedia.org/wiki/Genoa-Saint_George_Bridge", "why": "well-known viaduct"}
-  - {"name": "Passerelle", "wikidata": "Q1305120", "url": "https://en.wikipedia.org/wiki/Passerelle_(Luxembourg)", "why": "well-known viaduct"}
-  - {"name": "Holborn Viaduct", "wikidata": "Q4581944", "url": "https://en.wikipedia.org/wiki/Holborn_Viaduct", "why": "well-known viaduct"}
-  - {"name": "Varda Viaduct", "wikidata": "Q1522793", "url": "https://en.wikipedia.org/wiki/Varda_Viaduct", "why": "well-known viaduct"}
+  - {"name": "The Iron Bridge", "wikidata": "Q99200", "url": "https://en.wikipedia.org/wiki/The_Iron_Bridge", "why": "44 km away"}
+  - {"name": "Galton Bridge", "wikidata": "Q776344", "url": "https://en.wikipedia.org/wiki/Galton_Bridge", "why": "7 km away"}
+  - {"name": "Victoria Bridge", "wikidata": "Q7926607", "url": "https://en.wikipedia.org/wiki/Victoria_Bridge,_Worcestershire", "why": "33 km away"}
+  - {"name": "Francis Scott Key Bridge", "wikidata": "Q5482413", "url": "https://en.wikipedia.org/wiki/Francis_Scott_Key_Bridge_(Baltimore)", "why": "well-known truss bridge"}
+  - {"name": "Bridge of the Americas", "wikidata": "Q216061", "url": "https://en.wikipedia.org/wiki/Bridge_of_the_Americas", "why": "well-known truss bridge"}
 references: []
 ---
 

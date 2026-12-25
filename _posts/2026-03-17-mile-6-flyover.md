@@ -11,6 +11,13 @@ header:
   teaser: "bridges/2026-03-17-mile-6-flyover-1.jpg"
 bridge:
   name: "Mile 6 Flyover"
+  type: "girder bridge"
+  place: "Kuching, Sarawak, Malaysia"
+  country: "Malaysia"
+  country_code: "my"
+  lat: 1.4828
+  lng: 110.3312
+  approximate: false
 photos:
   - "/images/bridges/2026-03-17-mile-6-flyover-1.jpg"
   - "/images/bridges/2026-03-17-mile-6-flyover-2.jpg"
@@ -20,7 +27,12 @@ photos:
   - "/images/bridges/2026-03-17-mile-6-flyover-6.jpg"
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122188502966762503"}
-similar: []
+similar:
+  - {"name": "Darul Hana Bridge", "wikidata": "Q135656709", "url": "https://en.wikipedia.org/wiki/Darul_Hana_Bridge", "why": "9 km away"}
+  - {"name": "Satok Bridge", "wikidata": "Q7426342", "url": "https://en.wikipedia.org/wiki/Satok_Suspension_Bridge", "why": "8 km away"}
+  - {"name": "Sungai Sarawak Regulation Scheme", "wikidata": "Q7640176", "url": "https://en.wikipedia.org/wiki/Sungai_Sarawak_Regulation_Scheme", "why": "13 km away"}
+  - {"name": "pont de Grenelle", "wikidata": "Q2273701", "url": "https://en.wikipedia.org/wiki/Pont_de_Grenelle", "why": "well-known girder bridge"}
+  - {"name": "Seven Mile Bridge", "wikidata": "Q2164354", "url": "https://en.wikipedia.org/wiki/Seven_Mile_Bridge", "why": "well-known girder bridge"}
 references: []
 ---
 

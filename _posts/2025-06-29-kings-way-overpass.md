@@ -11,13 +11,13 @@ header:
   teaser: "bridges/2025-06-29-kings-way-overpass-1.jpg"
 bridge:
   name: "Kings Way Overpass"
-  type: "viaduct"
+  type: "girder bridge"
   place: "Melbourne, Australia"
   country: "Australia"
   country_code: "au"
-  lat: -37.814245
-  lng: 144.963173
-  approximate: true
+  lat: -37.8258
+  lng: 144.9602
+  approximate: false
 photos:
   - "/images/bridges/2025-06-29-kings-way-overpass-1.jpg"
   - "/images/bridges/2025-06-29-kings-way-overpass-2.jpg"
@@ -28,11 +28,11 @@ photos:
 sources:
   - {"platform": "facebook", "url": "https://www.facebook.com/122223096644762503/posts/122145050402762503"}
 similar:
-  - {"name": "West Gate Bridge", "wikidata": "Q2564257", "url": "https://en.wikipedia.org/wiki/West_Gate_Bridge", "why": "6 km away"}
-  - {"name": "Princes Bridge", "wikidata": "Q7244436", "url": "https://en.wikipedia.org/wiki/Princes_Bridge", "why": "1 km away"}
-  - {"name": "Bolte Bridge", "wikidata": "Q2747785", "url": "https://en.wikipedia.org/wiki/Bolte_Bridge", "why": "3 km away"}
-  - {"name": "Varda Viaduct", "wikidata": "Q1522793", "url": "https://en.wikipedia.org/wiki/Varda_Viaduct", "why": "well-known viaduct"}
-  - {"name": "Viaur Viaduct", "wikidata": "Q835647", "url": "https://en.wikipedia.org/wiki/Viaur_Viaduct", "why": "well-known viaduct"}
+  - {"name": "Sandridge Bridge", "wikidata": "Q2221176", "url": "https://en.wikipedia.org/wiki/Sandridge_Bridge", "why": "1 km away"}
+  - {"name": "Melton Viaduct", "wikidata": "Q56862566", "url": "https://en.wikipedia.org/wiki/Melton_Viaduct", "why": "39 km away"}
+  - {"name": "West Gate Bridge", "wikidata": "Q2564257", "url": "https://en.wikipedia.org/wiki/West_Gate_Bridge", "why": "5 km away"}
+  - {"name": "Bagration Bridge", "wikidata": "Q800135", "url": "https://en.wikipedia.org/wiki/Bagration_Bridge", "why": "well-known girder bridge"}
+  - {"name": "pont de Grenelle", "wikidata": "Q2273701", "url": "https://en.wikipedia.org/wiki/Pont_de_Grenelle", "why": "well-known girder bridge"}
 references: []
 ---
 
