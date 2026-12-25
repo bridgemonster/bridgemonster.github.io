@@ -131,7 +131,13 @@
       {% endif %}
       {% if author.linkedin %}
         <li><a href="https://www.linkedin.com/in/{{ author.linkedin }}"><i class="fab fa-fw fa-linkedin icon-pad-right" aria-hidden="true"></i>{{ author.linkedin_name | default: "LinkedIn" }}</a></li>
-      {% endif %}      
+      {% endif %}
+      {% if author.linkedin_site %}
+        <li><a href="https://www.linkedin.com/in/{{ author.linkedin_site }}"><i class="fab fa-fw fa-linkedin icon-pad-right" aria-hidden="true"></i>{{ author.linkedin_site_name | default: "LinkedIn" }}</a></li>
+      {% endif %}
+      {% if site.repository %}
+        <li><a href="https://github.com/{{ site.repository }}"><i class="fab fa-fw fa-github icon-pad-right" aria-hidden="true"></i>GitHub</a></li>
+      {% endif %}
       {% if author.mastodon %}
         <li><a href="{{ author.mastodon }}"><i class="fab fa-fw fa-mastodon icon-pad-right" aria-hidden="true"></i>Mastodon</a></li>
       {% endif %}

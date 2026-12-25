@@ -67,6 +67,8 @@ author:
   linkedin         : "matthewchuo" # Username
   linkedin_name    : "Dr Matthew Chuo" # Text shown for the personal LinkedIn link
   linkedin_company : "bridge-monster" # Company page name
+  linkedin_site    : "tyrone-chen" # Username of whoever set up the site
+  linkedin_site_name : "Tyrone Chen" # Text shown for that link
   mastodon         : # URL
   medium           : # URL
   pinterest        : # Username
