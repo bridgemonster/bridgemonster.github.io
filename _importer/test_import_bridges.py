@@ -139,6 +139,11 @@ class Api(unittest.TestCase):
         with mock.patch.object(ib, "fetch", return_value={"id": "5"}):
             self.assertEqual(list(ib.instagram_posts("5", "token")), [])
 
+    def test_facebook_works_without_instagram_permission(self):
+        with mock.patch.object(ib, "facebook_posts", return_value=iter([{"key": "facebook:1"}])), \
+                mock.patch.object(ib, "fetch", side_effect=RuntimeError("answered 400: permission")):
+            self.assertEqual(ib.all_posts("5", "token"), [{"key": "facebook:1"}])
+
     def test_facebook(self):
         page = {"data": [
             {"id": "5_1", "message": "Hi", "created_time": "2026-10-14T08:00:00+0000", "permalink_url": "u",

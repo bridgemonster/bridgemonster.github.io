@@ -140,6 +140,16 @@ def facebook_posts(page_id, token):
                    "time": item["created_time"], "caption": item["message"], "photos": photos}
 
 
+def all_posts(page_id, token):
+    """Facebook posts, plus Instagram ones when the token is allowed to read them."""
+    posts = list(facebook_posts(page_id, token))
+    try:
+        posts += instagram_posts(page_id, token)
+    except RuntimeError as error:
+        print(f"::warning::Instagram could not be read, so only Facebook posts were: {error}")
+    return posts
+
+
 # --- Understanding captions ---------------------------------------------------
 
 def parse_caption(caption):
@@ -499,7 +509,7 @@ def main():
         page_id, token = os.environ.get("META_PAGE_ID"), os.environ.get("META_PAGE_TOKEN")
         if not page_id or not token:
             sys.exit("Set META_PAGE_ID and META_PAGE_TOKEN. See _importer/README.md.")
-        posts = [*instagram_posts(page_id, token), *facebook_posts(page_id, token)]
+        posts = all_posts(page_id, token)
 
     report = run(posts, args.root, args.limit)
     summary = "\n".join(report) or "No new posts."
