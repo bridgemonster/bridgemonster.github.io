@@ -1,0 +1,12 @@
+{% comment %} Photo cards. Parameters: bridges (posts), limit (optional). {% endcomment %}
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/bridges.css">
+{% assign card_limit = include.limit | default: 1000 %}
+<div class="bridge-cards">
+{% for post in include.bridges limit: card_limit %}
+<a class="bridge-card" href="{{ site.baseurl }}{{ post.url }}">
+{% if post.photos.size > 0 %}<img src="{{ site.baseurl }}{{ post.photos[0] }}" alt="" loading="lazy">{% endif %}
+<strong>{{ post.title | escape }}</strong>
+<span>{{ post.bridge.place | escape }}</span>
+</a>
+{% endfor %}
+</div>

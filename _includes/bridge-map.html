@@ -1,0 +1,11 @@
+{% comment %} Leaflet map. Parameters: bridges (posts), size ("large", optional). Use once per page. {% endcomment %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/bridges.css">
+<div id="bridge-map" class="bridge-map{% if include.size == 'large' %} bridge-map--large{% endif %}" role="region" aria-label="Map of bridges"></div>
+<script type="application/json" id="bridge-map-data">[
+{% assign first = true %}{% for post in include.bridges %}{% if post.bridge.lat and post.bridge.lng %}{% unless first %},{% endunless %}{% assign first = false %}
+{"name": {{ post.title | jsonify }}, "place": {{ post.bridge.place | jsonify }}, "lat": {{ post.bridge.lat }}, "lng": {{ post.bridge.lng }}, "approximate": {{ post.bridge.approximate | default: false }}, "url": {{ post.url | prepend: site.baseurl | jsonify }}, "photo": {{ post.photos[0] | jsonify }}}
+{% endif %}{% endfor %}
+]</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ site.baseurl }}/assets/js/bridge-map.js"></script>

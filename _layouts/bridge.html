@@ -1,0 +1,50 @@
+---
+layout: single
+---
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/bridges.css">
+{% assign bridge = page.bridge %}
+{% assign refs = site.data.bridge_references %}
+
+{% if page.photos.size > 0 %}
+<div class="bridge-photos">
+{% for photo in page.photos %}<img src="{{ site.baseurl }}{{ photo }}" alt="{{ page.title | escape }}{% if bridge.place %}, {{ bridge.place | escape }}{% endif %}">{% endfor %}
+</div>
+{% endif %}
+
+{{ content }}
+
+<p class="bridge-credit">
+{% assign credit = page.photo_credit | default: site.photo_credit %}Photo by: {% if credit contains "Matthew Chuo" %}<a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">{{ credit | escape }}</a>{% else %}{{ credit | escape }}{% endif %}.
+{% if page.sources.size > 0 %}Original post: {% for source in page.sources %}<a href="{{ source.url | escape }}">{{ source.platform | capitalize | replace: "Linkedin", "LinkedIn" }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endif %}
+</p>
+
+{% if bridge.lat and bridge.lng %}
+<h2>Where it is</h2>
+<p>{{ bridge.place | escape }}{% if bridge.approximate %} (approximate location){% endif %}. <a href="{{ site.baseurl }}/map/">See all bridges on the map</a>.</p>
+{% assign this_bridge = site.posts | where: "url", page.url %}
+{% include bridge-map.html bridges=this_bridge %}
+{% endif %}
+
+{% capture collection %}{% assign shown = 0 %}{% for post in site.posts %}{% if post.bridge and post.url != page.url and shown < 4 %}{% if post.bridge.type and post.bridge.type == bridge.type %}{% assign shown = shown | plus: 1 %}<li><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title | escape }}</a>: also a {{ bridge.type }}, in our collection</li>{% elsif post.bridge.country_code and post.bridge.country_code == bridge.country_code %}{% assign shown = shown | plus: 1 %}<li><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title | escape }}</a>: also in {{ bridge.country }}, in our collection</li>{% endif %}{% endif %}{% endfor %}{% endcapture %}
+{% if page.similar.size > 0 or shown > 0 %}
+<h2>Similar and interesting bridges</h2>
+<ul>
+{{ collection }}
+{% for item in page.similar %}{% assign ours = nil %}{% for post in site.posts %}{% if post.bridge.wikidata and post.bridge.wikidata == item.wikidata %}{% assign ours = post %}{% endif %}{% endfor %}
+<li>{% if ours %}<a href="{{ site.baseurl }}{{ ours.url }}">{{ item.name | escape }}</a>{% else %}<a href="{{ item.url | escape }}">{{ item.name | escape }}</a>{% endif %}: {{ item.why | escape }}{% if ours %}, in our collection{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+<h2>Further reading</h2>
+<ul>
+{% for ref in page.references %}<li><a href="{{ ref.url | escape }}">{{ ref.title | escape }}</a></li>{% endfor %}
+{% for ref in refs.types[bridge.type] %}<li><a href="{{ ref.url | escape }}">{{ ref.title | escape }}</a></li>{% endfor %}
+{% for ref in refs.history %}<li><a href="{{ ref.url | escape }}">{{ ref.title | escape }}</a></li>{% endfor %}
+</ul>
+<h3>Modern design standards</h3>
+<p>Current guidance, not necessarily what this bridge was built to.</p>
+<ul>
+{% for ref in refs.standards[bridge.country_code] %}<li><a href="{{ ref.url | escape }}">{{ ref.title | escape }}</a></li>{% endfor %}
+{% for ref in refs.standards.general %}<li><a href="{{ ref.url | escape }}">{{ ref.title | escape }}</a></li>{% endfor %}
+</ul>

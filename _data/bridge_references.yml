@@ -1,0 +1,79 @@
+# Reading list shown under every bridge post by _layouts/bridge.html.
+# Edits here apply to all posts at the next build.
+
+history:
+  - title: "How bridge technology evolved (North Carolina DOT)"
+    url: "https://www.ncdot.gov/initiatives-policies/Transportation/bridges/historic-bridges/Pages/evolution-bridge-technology.aspx"
+  - title: "Historic civil engineering landmarks (ASCE)"
+    url: "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks"
+
+# Keys are two-letter country codes. "general" is shown for every bridge.
+standards:
+  general:
+    - title: "Eurocodes, European structural design standards (European Commission)"
+      url: "https://eurocodes.jrc.ec.europa.eu/"
+  hk:
+    - title: "Structures Design Manual for Highways and Railways (Hong Kong Highways Department)"
+      url: "https://www.hyd.gov.hk/en/technical_references/technical_document/structures_design_manual_2013/index.html"
+  cn:
+    - title: "JTG D60-2015, General Specifications for Design of Highway Bridges and Culverts (third-party English listing)"
+      url: "https://standardsofchina.com/standard/pdf/JTGD60-2015.html"
+  gb:
+    - title: "Design Manual for Roads and Bridges (National Highways)"
+      url: "https://www.standardsforhighways.co.uk/dmrb/"
+  us:
+    - title: "LRFD bridge design examples (Federal Highway Administration)"
+      url: "https://www.fhwa.dot.gov/bridge/lrfd/examples.cfm"
+  au:
+    - title: "Guide to Bridge Technology (Austroads)"
+      url: "https://austroads.gov.au/infrastructure/bridges/access-the-guide-to-bridge-technology"
+
+# Keys match the "type" values set by _importer/import_bridges.py.
+types:
+  footbridge:
+    - title: "Footbridges (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Footbridge"
+    - title: "Design of lightweight footbridges for human induced vibrations (JRC)"
+      url: "https://publications.jrc.ec.europa.eu/repository/handle/JRC53442"
+  suspension bridge:
+    - title: "Suspension bridges (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Suspension_bridge"
+  cable-stayed bridge:
+    - title: "Cable-stayed bridges (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Cable-stayed_bridge"
+  extradosed bridge:
+    - title: "Extradosed bridges (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Extradosed_bridge"
+  arch bridge:
+    - title: "Arch bridges (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Arch_bridge"
+  truss bridge:
+    - title: "Truss bridges (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Truss_bridge"
+  cantilever bridge:
+    - title: "Cantilever bridges (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Cantilever_bridge"
+  box girder bridge:
+    - title: "Box girder bridges (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Box_girder_bridge"
+  girder bridge:
+    - title: "Girder bridges (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Girder_bridge"
+  beam bridge:
+    - title: "Beam bridges (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Beam_bridge"
+  bascule bridge:
+    - title: "Bascule bridges (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Bascule_bridge"
+  swing bridge:
+    - title: "Swing bridges (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Swing_bridge"
+  covered bridge:
+    - title: "Covered bridges (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Covered_bridge"
+  viaduct:
+    - title: "Viaducts (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Viaduct"
+  road bridge:
+    - title: "Bridge structures and how they work (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Bridge"

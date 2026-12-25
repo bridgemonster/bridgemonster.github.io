@@ -1,0 +1,74 @@
+name: Import bridge posts
+
+# Drafts bridge posts from new Instagram and Facebook posts and opens a pull
+# request. Nothing reaches the site until that is merged. See _importer/README.md.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: import-bridges
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: bridge-import
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check for the Meta token
+        id: ready
+        run: |
+          if [ -n "$META_PAGE_ID" ] && [ -n "$META_PAGE_TOKEN" ]; then
+            echo "yes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::META_PAGE_ID and META_PAGE_TOKEN are not set, so there is nothing to import yet."
+          fi
+
+      - uses: actions/setup-python@v6
+        if: steps.ready.outputs.yes
+        with:
+          python-version: "3.12"
+
+      - name: Import new posts
+        if: steps.ready.outputs.yes
+        run: |
+          pip install --quiet pillow
+          open_pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open_pr" ]; then
+            # Add to the pull request still under review, keeping any edits made there.
+            git fetch origin "$BRANCH"
+            git checkout -B "$BRANCH" FETCH_HEAD
+          else
+            git checkout -B "$BRANCH"
+          fi
+
+          python _importer/import_bridges.py --summary "$RUNNER_TEMP/summary.md"
+
+          mkdir -p images/bridges _posts
+          git add --all _posts images/bridges _importer/seen.json
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "Import new bridge posts"
+
+          if [ -n "$open_pr" ]; then
+            git push origin "$BRANCH"
+            gh pr comment "$open_pr" --body-file "$RUNNER_TEMP/summary.md"
+          else
+            git push --force origin "$BRANCH"
+            gh pr create --head "$BRANCH" --base "$GITHUB_REF_NAME" \
+              --title "New bridge posts" --body-file "$RUNNER_TEMP/summary.md"
+          fi

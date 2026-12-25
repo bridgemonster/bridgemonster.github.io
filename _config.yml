@@ -7,7 +7,7 @@
 # server process.
 
 # Basic Site Settings
-locale                   : "en-UK"
+locale                   : "en-GB"
 title                    : "Bridge Monster"
 title_separator          : "-"
 name                     : &name "Bridge Monster"
@@ -15,6 +15,9 @@ description              : &description "Celebrating the beauty of bridges"
 url                      : https://bridgemonster.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "bridgemonster/bridgemonster.github.io"
+copyright_holders        : "Dr Matthew Chuo and Tyrone Chen"
+copyright_note           : "All bridge photos and captions are by Dr Matthew Chuo unless specified otherwise. Site set up by Tyrone Chen."
+photo_credit             : "Dr Matthew Chuo" # used when a post has no photo credit of its own
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
@@ -58,7 +61,8 @@ author:
   keybase          : # Username
   instagram        : "bridge.monster"
   lastfm           : # Username
-  linkedin         : # Username "matthewchuo", "tyrone-chen"
+  linkedin         : "matthewchuo" # Username
+  linkedin_name    : "Dr Matthew Chuo" # Text shown for the personal LinkedIn link
   linkedin_company : "bridge-monster" # Company page name
   mastodon         : # URL
   medium           : # URL
@@ -201,13 +205,6 @@ kramdown:
   enable_coderay: false
 
 
-# These settings control the types of collections used by the template
-collections:
-  portfolio:
-    output: true
-    permalink: /:collection/:path/
-
-
 # These settings control how pages and collections are included in the site
 defaults:
   # _posts
@@ -228,15 +225,6 @@ defaults:
     values:
       layout: single
       author_profile: true
-  # _portfolio
-  - scope:
-      path: ""
-      type: portfolio
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comment: true
 
 
 # Sass/SCSS

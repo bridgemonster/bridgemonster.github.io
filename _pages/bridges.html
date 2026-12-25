@@ -1,0 +1,9 @@
+---
+layout: archive
+title: "Bridges"
+permalink: /bridges/
+author_profile: true
+---
+
+{% assign bridges = site.posts | where_exp: "post", "post.bridge" %}
+{% include bridge-cards.html bridges=bridges %}

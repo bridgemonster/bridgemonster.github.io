@@ -1,0 +1,149 @@
+"""Offline tests. Run: python3 -m unittest discover _importer"""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import import_bridges as ib
+
+KF124 = """Footbridge KF124 spans Salisbury Road (梳士巴利道) in Tsim Sha Tsui (尖沙咀), directly linking the Garden of Stars.
+
+Photo by: Dr Matthew Chuo; Oct 2026
+
+#StructuralEngineering #Footbridge"""
+LINHAI = """Some structural detailing of the Qianhai Linhai-Guiwan River Bridge (前海合作区临海桂湾河桥) in Shenzhen (深圳).
+
+Photo by: Dr Matthew Chuo; Oct 2026 
+
+#BridgeEngineering #SteelBridge"""
+TINGHAI = """Tinghai Guiwanhe Bridge (听海桂湾河桥), Shenzhen, China.
+
+Photo by: Dr Matthew Chuo; Oct 2026.
+
+#roadbridge #infrastructure"""
+
+
+def post(caption, platform="instagram", key="abc", day="2026-10-14"):
+    return {"key": f"{platform}:{key}", "platform": platform, "url": f"https://example.org/p/{key}/",
+            "time": day + "T08:00:00+0000", "caption": caption, "photos": []}
+
+
+class Captions(unittest.TestCase):
+    def check(self, caption, **expected):
+        info = ib.parse_caption(caption)
+        self.assertEqual({k: info[k] for k in expected}, expected)
+
+    def test_real_captions(self):
+        self.check(KF124, name="Footbridge KF124", native=None, place="Tsim Sha Tsui", type="footbridge",
+                   credit="Dr Matthew Chuo; Oct 2026", tags=["StructuralEngineering", "Footbridge"])
+        self.check(LINHAI, name="Qianhai Linhai-Guiwan River Bridge", native="前海合作区临海桂湾河桥", place="Shenzhen")
+        self.check(TINGHAI, name="Tinghai Guiwanhe Bridge", native="听海桂湾河桥", place="Shenzhen, China",
+                   type="road bridge", credit="Dr Matthew Chuo; Oct 2026")
+
+    def test_pin_line_wins(self):
+        self.check("A lovely walk.\n📍 Tower Bridge, London, UK", name="Tower Bridge", place="London, UK")
+        self.check("Tower Bridge at night\n📍 London, UK", name="Tower Bridge", place="London, UK")
+
+    def test_month_is_not_a_place(self):
+        self.check("Tower Bridge seen in October 2026 in London", place="London")
+
+    def test_no_bridge(self):
+        self.check("Happy new year! More soon.", name=None, place=None, title="Happy new year")
+
+    def test_body_keeps_text_only(self):
+        text = ib.parse_caption(KF124)["text"]
+        self.assertTrue(text.startswith("Footbridge KF124 spans"))
+        self.assertNotIn("#", text)
+        self.assertNotIn("Photo by", text)
+
+    def test_markup_is_inert(self):
+        out = ib.caption_markdown("{{ site }} {% raw %} <script> *x* [a](b)\n- item")
+        for bad in ("{{", "{%", "<script>", " *x*", "\n- item"):
+            self.assertNotIn(bad, out)
+
+
+class Importing(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        for name, value in {"geocode": None, "find_on_wikidata": None, "similar_bridges": []}.items():
+            patch = mock.patch.object(ib, name, return_value=value)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def files(self):
+        return [p.name for p in ib.post_files(self.root)]
+
+    def test_runs_once(self):
+        self.assertEqual(len(ib.run([post(TINGHAI)], self.root, 10)), 1)
+        self.assertEqual(ib.run([post(TINGHAI)], self.root, 10), [])
+        self.assertEqual(self.files(), ["2026-10-14-tinghai-guiwanhe-bridge.md"])
+
+    def test_deleted_post_stays_deleted(self):
+        ib.run([post(TINGHAI)], self.root, 10)
+        ib.post_files(self.root)[0].unlink()
+        ib.run([post(TINGHAI)], self.root, 10)
+        self.assertEqual(self.files(), [])
+
+    def test_cross_post_adds_a_link(self):
+        ib.run([post(TINGHAI), post(TINGHAI, "facebook", "xyz", "2026-10-15")], self.root, 10)
+        self.assertEqual(len(self.files()), 1)
+        text = ib.post_files(self.root)[0].read_text()
+        self.assertIn('"platform": "facebook"', text)
+        self.assertIn('"platform": "instagram"', text)
+
+    def test_second_post_of_a_bridge_is_its_own_entry(self):
+        ib.run([post(TINGHAI, key="one"), post(TINGHAI, key="two")], self.root, 10)
+        self.assertEqual(len(self.files()), 2)
+
+    def test_backlog_is_limited_oldest_first(self):
+        ib.run([post(LINHAI, key="new", day="2026-10-15"), post(TINGHAI, key="old")], self.root, 1)
+        self.assertEqual(self.files(), ["2026-10-14-tinghai-guiwanhe-bridge.md"])
+
+    def test_photos_are_added_to_a_post_written_by_hand(self):
+        ib.run([post(TINGHAI)], self.root, 10)
+        (self.root / ib.SEEN_FILE).unlink()
+        with mock.patch.object(ib, "save_photos", return_value=["/images/bridges/x.jpg"]):
+            ib.run([{**post(TINGHAI), "photos": ["https://example.org/x.jpg"]}], self.root, 10)
+        self.assertEqual(len(self.files()), 1)
+        self.assertIn('photos:\n  - "/images/bridges/x.jpg"', ib.post_files(self.root)[0].read_text())
+
+    def test_lookup_failure_keeps_the_post(self):
+        with mock.patch.object(ib, "locate", side_effect=RuntimeError("busy")):
+            report = ib.run([post(TINGHAI)], self.root, 10)
+        self.assertIn("lookup failed", report[0])
+        self.assertEqual(len(self.files()), 1)
+
+
+class Api(unittest.TestCase):
+    def test_instagram_album_video_and_paging(self):
+        pages = [
+            {"instagram_business_account": {"id": "9"}},
+            {"data": [{"id": "1", "permalink": "https://www.instagram.com/p/AAA/", "timestamp": "2026-10-14T08:00:00+0000",
+                       "media_type": "CAROUSEL_ALBUM", "children": {"data": [
+                           {"media_type": "IMAGE", "media_url": "i"},
+                           {"media_type": "VIDEO", "media_url": "v", "thumbnail_url": "t"}]}}],
+             "paging": {"next": "x", "cursors": {"after": "c"}}},
+            {"data": [{"id": "2", "permalink": "https://www.instagram.com/reel/B-B/", "timestamp": "2026-10-15T08:00:00+0000",
+                       "media_type": "IMAGE", "media_url": "j"}]},
+        ]
+        with mock.patch.object(ib, "fetch", side_effect=pages):
+            posts = list(ib.instagram_posts("5", "token"))
+        self.assertEqual([p["key"] for p in posts], ["instagram:AAA", "instagram:B-B"])
+        self.assertEqual([p["photos"] for p in posts], [["i", "t"], ["j"]])
+
+    def test_facebook(self):
+        page = {"data": [
+            {"id": "5_1", "message": "Hi", "created_time": "2026-10-14T08:00:00+0000", "permalink_url": "u",
+             "full_picture": "full", "attachments": {"data": [{"media": {"image": {"src": "one"}}}]}},
+            {"id": "5_2", "created_time": "2026-10-14T08:00:00+0000", "permalink_url": "u"}]}
+        with mock.patch.object(ib, "fetch", return_value=page):
+            posts = list(ib.facebook_posts("5", "token"))
+        self.assertEqual([(p["key"], p["photos"]) for p in posts], [("facebook:5_1", ["one"])])
+
+
+if __name__ == "__main__":
+    unittest.main()

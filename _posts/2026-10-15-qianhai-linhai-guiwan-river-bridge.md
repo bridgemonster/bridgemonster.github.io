@@ -1,0 +1,35 @@
+---
+layout: "bridge"
+title: "Qianhai Linhai-Guiwan River Bridge"
+date: "2026-10-15"
+categories:
+  - "bridges"
+tags:
+  - "BridgeEngineering"
+  - "StructuralEngineering"
+  - "CivilEngineering"
+  - "SteelBridge"
+  - "ShenzhenArchitecture"
+related: false
+read_time: false
+bridge:
+  name: "Qianhai Linhai-Guiwan River Bridge"
+  native_name: "前海合作区临海桂湾河桥"
+  place: "Shenzhen, China"
+  country: "China"
+  country_code: "cn"
+  lat: 22.530298
+  lng: 113.889683
+  approximate: false
+photo_credit: "Dr Matthew Chuo; Oct 2026"
+photos: []
+sources:
+  - {"platform": "instagram", "url": "https://www.instagram.com/p/DeisY_xElIQ/"}
+similar:
+  - {"name": "Hong Kong–Zhuhai–Macau Bridge", "wikidata": "Q1191515", "url": "https://en.wikipedia.org/wiki/Hong_Kong%E2%80%93Zhuhai%E2%80%93Macau_Bridge", "why": "30 km away"}
+  - {"name": "Tsing Ma Bridge", "wikidata": "Q16396", "url": "https://en.wikipedia.org/wiki/Tsing_Ma_Bridge", "why": "27 km away"}
+  - {"name": "Stonecutters Bridge", "wikidata": "Q1587288", "url": "https://en.wikipedia.org/wiki/Stonecutters_Bridge", "why": "33 km away"}
+references: []
+---
+
+Some structural detailing of the Qianhai Linhai-Guiwan River Bridge (前海合作区临海桂湾河桥) in Shenzhen (深圳).

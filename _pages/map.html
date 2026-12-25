@@ -1,0 +1,9 @@
+---
+layout: archive
+title: "Bridge map"
+permalink: /map/
+author_profile: true
+---
+
+{% assign bridges = site.posts | where_exp: "post", "post.bridge" %}
+{% include bridge-map.html bridges=bridges size="large" %}
