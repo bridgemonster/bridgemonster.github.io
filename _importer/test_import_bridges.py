@@ -135,6 +135,10 @@ class Api(unittest.TestCase):
         self.assertEqual([p["key"] for p in posts], ["instagram:AAA", "instagram:B-B"])
         self.assertEqual([p["photos"] for p in posts], [["i", "t"], ["j"]])
 
+    def test_personal_instagram_account_is_skipped(self):
+        with mock.patch.object(ib, "fetch", return_value={"id": "5"}):
+            self.assertEqual(list(ib.instagram_posts("5", "token")), [])
+
     def test_facebook(self):
         page = {"data": [
             {"id": "5_1", "message": "Hi", "created_time": "2026-10-14T08:00:00+0000", "permalink_url": "u",

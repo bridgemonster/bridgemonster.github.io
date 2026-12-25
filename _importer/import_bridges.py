@@ -114,7 +114,9 @@ def graph_list(path, fields, token):
 def instagram_posts(page_id, token):
     account = fetch(f"{GRAPH}/{page_id}", {"fields": "instagram_business_account"}, token)
     if "instagram_business_account" not in account:
-        raise RuntimeError("No Instagram professional account is linked to the Facebook Page.")
+        print("::warning::No Business or Creator Instagram account is linked to the Facebook Page, "
+              "so only Facebook posts were read.")
+        return
     part = "media_type,media_url,thumbnail_url"
     fields = f"id,caption,permalink,timestamp,{part},children{{{part}}}"
     for item in graph_list(account["instagram_business_account"]["id"] + "/media", fields, token):

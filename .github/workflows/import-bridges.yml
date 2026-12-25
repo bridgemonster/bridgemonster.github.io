@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
+    inputs:
+      limit:
+        description: Most posts to import in this run
+        type: number
+        default: 15
 
 permissions:
   contents: write
@@ -22,6 +27,7 @@ jobs:
       META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
       GH_TOKEN: ${{ github.token }}
       BRANCH: bridge-import
+      LIMIT: ${{ inputs.limit || 15 }}
     steps:
       - uses: actions/checkout@v5
 
@@ -52,7 +58,7 @@ jobs:
             git checkout -B "$BRANCH"
           fi
 
-          python _importer/import_bridges.py --summary "$RUNNER_TEMP/summary.md"
+          python _importer/import_bridges.py --limit "$LIMIT" --summary "$RUNNER_TEMP/summary.md"
 
           mkdir -p images/bridges _posts
           git add --all _posts images/bridges _importer/seen.json
